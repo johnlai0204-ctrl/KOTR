@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <title>圓桌武士：P2P 4人連線版 v0.2-preview.1 A11</title>
+  <title>圓桌武士：P2P 4人連線版 v0.2-preview.2 A15</title>
   <!-- 引入 PeerJS (WebRTC P2P 免伺服器直連) -->
   <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
   <!-- 引入復古像素字體與中文字體支援 -->
@@ -420,8 +420,10 @@ body{justify-content:flex-start;min-height:100dvh;padding:env(safe-area-inset-to
 
 /* A11.2 */
 @media(orientation:landscape) and (max-height:500px) and (max-width:1000px){.touch-controls{padding:0;align-items:center}.touch-actions,.touch-pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px}.t-btn,.t-btn.act{width:44px;height:44px;padding:0;font-size:12px;border-radius:9px}.mobile-nav{display:flex}.legend-desktop{display:none}}
+html.immersive body{margin:0;overflow:hidden;background:#080808}.immersive .arcade-shell{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;flex-direction:column;gap:0;overflow:auto}.immersive .canvas-frame{width:100%;min-height:0;flex:1;display:grid;place-items:center;border:0;aspect-ratio:auto}.immersive #gameCanvas{width:100%;height:100%;object-fit:contain;min-height:0}.immersive .hud-bar,.immersive .touch-controls{flex:none}.immersive .legend-desktop{display:none}.immersive .mini-tools{z-index:40}#immersive{min-width:44px;min-height:44px}
 </style>
-</head>
+<style>#joy,#ipause{display:none}.immersive.ibattle .mobile-nav,.immersive.ibattle .touch-pad{display:none}.immersive.ibattle .hud-bar{position:absolute;top:env(safe-area-inset-top);left:env(safe-area-inset-left);right:env(safe-area-inset-right);z-index:5;grid-template-columns:repeat(4,minmax(0,1fr));pointer-events:none;opacity:.82}.immersive.ibattle .player-card{min-width:0;background:#151515bb}.immersive.ibattle .skill-list{display:none}.immersive.ibattle .touch-controls{flex-direction:row;flex-wrap:nowrap;position:absolute;bottom:max(8px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:end;pointer-events:none;z-index:12}.immersive.ibattle #joy{display:grid;place-items:center;width:100px;height:100px;border-radius:50%;background:#1119;border:1px solid #fff8;touch-action:none;pointer-events:auto}.immersive.ibattle #joy i{width:40px;height:40px;border-radius:50%;background:#fffc;pointer-events:none}.immersive.ibattle .touch-actions{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:4px;pointer-events:auto}.immersive.ibattle .t-btn{width:48px;height:48px;min-width:44px;min-height:44px;background:#222b}.immersive.ibattle #ipause{display:inline-block;min-height:44px;min-width:44px}.immersive.ibattle .mini-tools{top:100px}
+</style></head>
 <body>
 
 <div class="arcade-shell">
@@ -438,9 +440,9 @@ body{justify-content:flex-start;min-height:100dvh;padding:env(safe-area-inset-to
     <div id="sysBanner"></div>
 
     <!-- 右上角工具 -->
-    <div class="mini-tools">
+    <div class="mini-tools"><button class="mini-btn" id="immersive" aria-pressed="false">沉浸模式</button>
       <button class="mini-btn" id="roomBadgeBtn" style="display:none;" title="點擊複製房號">房號: ----</button>
-      <button class="mini-btn" id="muteBtn">音效: 開</button>
+      <button class="mini-btn" id="ipause">暫停</button><button class="mini-btn" id="muteBtn">音效: 開</button>
     </div>
 
     <!-- 大廳遮罩 -->
@@ -510,7 +512,7 @@ body{justify-content:flex-start;min-height:100dvh;padding:env(safe-area-inset-to
 
   <!-- 行動裝置觸控按鈕 -->
   <div class="touch-controls">
-    <div class="touch-pad">
+    <div id="joy" aria-label="Joystick"><i></i></div><div class="touch-pad">
       <div></div>
       <button type="button" class="t-btn" data-key="u">▲</button>
       <div></div>
@@ -728,7 +730,7 @@ function validSkillView(v){return v===undefined||(record(v)&&Object.keys(v).leng
 function updateSkillView(p){const s=skillEngine.state(p.id);p.skillView={energy:s.energy,shield:s.shield,cd:SkillKit.defs.filter(d=>d.role===p.id).map(d=>Math.max(0,(s.cd[d.id]||0)-skillEngine.tick)),fx:s.fx?Math.max(0,s.fx.end-skillEngine.tick):0};}
 function skillHUD(p){const v=p.skillView;if(!v)return '';const en=Math.max(0,Math.min(100,v.energy));return `<div class="skill-summary">能量 ${en}/100 · 盾 ${v.shield}</div><div class="energy-track"><i style="width:${en}%"></i></div><div class="skill-list">${SkillKit.defs.filter(d=>d.role===p.id).map((d,i)=>`<span>${i+1}.${d.name} ${v.cd[i]?Math.ceil(v.cd[i]/60)+'秒':'就緒'}</span>`).join('')}</div>`;}
 function skillDamage(p,event){const e=world.enemies.find(e=>e.id===event.target);if(!e||e.hp<=0)return;const resolved=skillEngine.resolve(p,event);if(!resolved)return;const rawDamage=skillEngine.outgoing(p,e,resolved);const mitigated=EnemyAI.shieldMitigation(e,rawDamage,p.x);const damage=Math.min(e.hp,mitigated);e.hp-=damage;
-if(event.ignoreArmor&&e.type==='shield')EnemyAI.applyGuardBreak(e,180);e.hurtTimer=14;e.state='hurt';addFX(e.x,e.y,48,`-${damage}`,'#ffdd57',32);emitSFX('hit');if(e.hp===0){gainExp(p,e.type==='boss'?250:e.type==='shield'?65:40);if(e.type==='boss'||Math.random()<.38){const type=e.type==='boss'?'big_chicken':Math.random()<.35?'big_chicken':Math.random()<.6?'coin':'apple';world.items.push({id:world.nextEntityId++,type,x:e.x,y:e.y,z:10,vz:5});}}}
+if(event.ignoreArmor&&e.type==='shield'){EnemyAI.applyGuardBreak(e,180);emitSFX('armor_break',p,e);}e.hurtTimer=14;e.state='hurt';addFX(e.x,e.y,48,`-${damage}`,'#ffdd57',32);emitSFX('hit',p,e);if(e.hp===0){emitSFX('enemy_down',p,e);gainExp(p,e.type==='boss'?250:e.type==='shield'?65:40);if(e.type==='boss'||Math.random()<.38){const type=e.type==='boss'?'big_chicken':Math.random()<.35?'big_chicken':Math.random()<.6?'coin':'apple';world.items.push({id:world.nextEntityId++,type,x:e.x,y:e.y,z:10,vz:5});}}}
 function skillUpdate(p,inp){let job=skillJobs.get(p.id);if(job){if(p.state==='hurt'||p.state==='dead'){skillJobs.delete(p.id);skillEngine.cancel(p.id);updateSkillView(p);return false;}const age=skillEngine.tick-job.start;for(const e of job.events)if((e.hit-1)*6===age)skillDamage(p,e);if(age>=24){skillJobs.delete(p.id);p.state='idle';p.stateTimer=0;}return true;}
 if(p.z!==0||p.stateTimer>0)return false;
 const id=p.mode==='BOT_AI'?(inp&&inp.skillId||null):[1,2,3].filter(i=>inp['s'+i]).map(i=>`r${p.id}s${i}`)[0];if(!id)return false;
@@ -1005,7 +1007,7 @@ function joinRoom(codeRaw) {
       } else if (data.t === "banner") {
         if(assignedClient&&typeof data.msg==="string"&&data.msg.length<=256)showBanner(data.msg,4000);
       } else if (data.t === "sfx") {
-        if(assignedClient&&["slash","hit","parry","pickup","levelup","split"].includes(data.s))SFX.play(data.s);
+        if(assignedClient&&window.KOTRSfxMap&&window.KOTRSfxMap.ids.includes(data.s)&&window.KOTRAudio)window.KOTRAudio.sfx(data.s);
       } else if (data.t === "end") {
         if(assignedClient&&gameState==="PLAYING"&&data.match===matchId&&typeof data.win==="boolean"&&validSnapshot(data.w)&&data.w.tick>=lastTick){applySnapshot(data.w);lastTick=data.w.tick;showEndScreen(data.win);}
       } else if(data.t==="pause"&&assignedClient&&data.match===matchId&&typeof data.paused==="boolean"){netPaused=data.paused;clearInput();resetClock();}
@@ -1052,7 +1054,7 @@ function beginMatch() { const scene=campaignStage?["forest","castle","desert","s
   }
 }
 
-function backToLobby() { window.KOTRAudio&&window.KOTRAudio.music("home");
+function backToLobby() { window.KOTRAudio&&window.KOTRAudio.music("home");window.KOTRAudio&&window.KOTRAudio.sfx('menu_cancel');
   if(saveBusy)return;
   campaignAuthorized=false; campaignStage=null; campaignWaves=null; campaignDone=false;
   clearInput(); resetClock();
@@ -1068,6 +1070,7 @@ function backToLobby() { window.KOTRAudio&&window.KOTRAudio.music("home");
 
 function showEndScreen(isWin) { window.KOTRAudio&&window.KOTRAudio.music(isWin?"victory":"defeat");
   const pendingResult=settleCampaign(isWin);
+  emitSFX(isWin?'victory':'defeat');
   clearInput(); resetClock();
   gameState = isWin ? "VICTORY" : "GAMEOVER";
   endOverlay.classList.remove("hidden");
@@ -1388,10 +1391,9 @@ function addFX(x, y, z, text, color, life = 38) {
   world.fx.push({ x, y, z, text, color, life, maxLife: life });
 }
 
-function emitSFX(s) {
-  const map={slash:"attack_1",hit:"sword_hit",parry:"block",pickup:"pickup",levelup:"level_up",split:"axe_hit"};
-  if(window.KOTRAudio)window.KOTRAudio.sfx(map[s]||s);else SFX.play(s);
-  if (role === "HOST") broadcast({ t: "sfx", s });
+function emitSFX(s,p,e) {
+  const id=window.KOTRSfxMap&&window.KOTRSfxMap.map(s,{player:p,enemy:e,item:e});
+  if(id){for(const v of Array.isArray(id)?id:[id]){if(window.KOTRAudio)window.KOTRAudio.sfx(v);if(role==="HOST")broadcast({t:"sfx",s:v});}}else SFX.play(s);
 }
 
 function spawnWave(wave) { if(wave.enemies.some(g=>g.type==="boss"))window.KOTRAudio&&window.KOTRAudio.music("boss");
@@ -1517,6 +1519,7 @@ function stepSimulation() {
             addFX(e.x, e.y, 48, `-${finalDmg}`, p.state === "atk3" ? "#ffdd57" : "#ffffff", 32);
             emitSFX("hit");
             if (e.hp <= 0) {
+              emitSFX('enemy_down',p,e);
               gainExp(p, e.type === "boss" ? 250 : (e.type === "shield" ? 65 : 40));
               // 掉落寶箱/食物
               if (e.type === "boss") {
@@ -1624,7 +1627,8 @@ function stepSimulation() {
           p.hp = Math.min(p.maxHp, p.hp + 70);
           addFX(p.x, p.y, 50, "+70 HP", "#2ecc71", 34);
         }
-        emitSFX("pickup");
+        emitSFX("pickup",p,it);
+        if(it.type==='apple'||it.type==='big_chicken')emitSFX('heal',p,it);
         return false;
       }
     }
@@ -1668,6 +1672,7 @@ function stepSimulation() {
       if (e.stateTimer <= 0) {
         e.state = "attack";
         e.stateTimer = 14;
+        if(e.type==='boss')emitSFX('boss_heavy',null,e);
         // 判定攻擊玩家
         world.players.forEach(p => {
           if (p.state === "dead" || p.invuln > 0) return;
@@ -1693,7 +1698,7 @@ function stepSimulation() {
               p.stateTimer = 10;
               p.state = "hurt";
               addFX(p.x, p.y, 50, `-${received}`, "#ff5e57", 30);
-              emitSFX("hit");
+              emitSFX("hurt",p,e);
               if (p.hp <= 0) {
                 p.state = "dead";
                 skillJobs.delete(p.id); skillEngine.cancel(p.id);
@@ -1726,6 +1731,7 @@ function stepSimulation() {
     const bossReady = e.type === "boss" && aiDecision.telegraph;
     if (((Math.abs(dx) <= stopX + 12 && Math.abs(dy) <= 28) || (rangedReady && Math.abs(dy) <= 72) || (bossReady && Math.hypot(dx,dy) <= decisionRange)) && e.attackCd <= 0) {
       e.state = "telegraph";
+      if(e.type==='boss'){emitSFX('boss_warn',null,e);if(aiDecision.rage&&!e._audioRage){e._audioRage=true;emitSFX('boss_roar',null,e);}}
       e.stateTimer = Math.max(10, aiDecision.windup || (e.type === "boss" ? 22 : 28));
       e.aiAttackIntent = aiDecision.intent;
       e.aiAttackScale = aiDecision.damageScale || (e.type === "boss" ? (e.aiRage ? 1.25 : e.aiPhase >= 3 ? 1.16 : e.aiPhase === 2 ? 1.08 : 1) : 1);
@@ -2099,19 +2105,28 @@ function renderHUD() {
 // ==================== 輸入監聽 ====================
 const keyMap = {KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r',KeyW:'u',ArrowUp:'u',KeyS:'d',ArrowDown:'d',KeyJ:'atk',KeyZ:'atk',KeyK:'jmp',KeyX:'jmp',KeyL:'grd',KeyC:'grd',Digit1:'s1',Digit2:'s2',Digit3:'s3'};
 const heldKeys = new Set(), heldPointers = new Map();
+const joy=document.getElementById('joy'),pauseBtn=document.getElementById('ipause');let jp=null,jx=0,jy=0,ip=false;
+function joyReset(){const id=jp;jp=null;jx=jy=0;joy.firstElementChild.style.transform='';if(id!==null)try{joy.releasePointerCapture(id)}catch{}}
+function joyMove(e){if(e.pointerId!==jp||jp===null)return;const b=joy.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,n=Math.hypot(x,y),s=Math.min(1,28/(n||1));jx=n<10?0:x/n;jy=n<10?0:y/n;joy.firstElementChild.style.transform=`translate(${x*s}px,${y*s}px)`;syncInput()}
+joy.onpointerdown=e=>{if(jp!==null||heldPointers.has(e.pointerId)||gameState!=='PLAYING'||ip||document.hidden||e.button!==0)return;e.preventDefault();try{joy.setPointerCapture(e.pointerId)}catch{return}jp=e.pointerId;joyMove(e)};joy.onpointermove=joyMove;for(const t of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(t,e=>{if(e.pointerId===jp){joyReset();syncInput()}});
+function setImmPause(v){ip=v;resetClock();try{if(v||document.hidden)window.KOTRAudio?.pause();else window.KOTRAudio?.resume()}catch{}}
+function immersionUI(){const playing=gameState==='PLAYING',on=document.documentElement.classList.contains('immersive');document.documentElement.classList.toggle('ibattle',playing&&on);if(!playing||!on){if(ip)setImmPause(false);if(jp!==null){joyReset();syncInput()}}pauseBtn.textContent=role==='SOLO'?(ip?'繼續':'暫停'):'退出沉浸';const p=world.players[mySlot];if(p?.skillView)for(let i=0;i<3;i++){const b=document.querySelector(`[data-key=s${i+1}]`),c=p.skillView.cd[i];b.textContent=`技${i+1}${c?' '+Math.ceil(c/60):''}`}}
+pauseBtn.onclick=()=>{clearInput();resetClock();if(role!=='SOLO'){document.getElementById('immersive').click();return}setImmPause(!ip);immersionUI()};
+
 function syncInput() {
   for (const k of Object.keys(localKeys)) localKeys[k] = 0;
   for (const c of heldKeys) localKeys[keyMap[c]] = 1;
   for (const k of heldPointers.values()) localKeys[k] = 1;
+  if(jx<-.38)localKeys.l=1;if(jx>.38)localKeys.r=1;if(jy<-.38)localKeys.u=1;if(jy>.38)localKeys.d=1;
 }
 function clearInput() {
-  heldKeys.clear(); heldPointers.clear(); syncInput();
+  joyReset(); heldKeys.clear(); for(const id of [...heldPointers.keys()])for(const b of document.querySelectorAll(".t-btn[data-key]"))try{if(b.hasPointerCapture(id))b.releasePointerCapture(id)}catch{} heldPointers.clear(); syncInput();
   if (role === 'CLIENT' && hostConn && hostConn.open) {
     try { hostConn.send({t:'in',k:{...localKeys}}); } catch(e) {}
   }
 }
 window.addEventListener('keydown', e => {
-  if (gameState !== 'PLAYING' || document.hidden || !Object.hasOwn(keyMap,e.code) || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target?.tagName || '') || e.target?.isContentEditable) return;
+  if (ip || gameState !== 'PLAYING' || document.hidden || !Object.hasOwn(keyMap,e.code) || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target?.tagName || '') || e.target?.isContentEditable) return;
   e.preventDefault(); heldKeys.add(e.code); syncInput();
 });
 window.addEventListener('keyup', e => { heldKeys.delete(e.code); syncInput(); });
@@ -2120,16 +2135,16 @@ window.addEventListener('orientationchange',clearInput);
 window.addEventListener('resize',clearInput);
 window.addEventListener('pagehide', () => { clearInput(); stopLoop(); });
 window.addEventListener('pageshow', () => { resetClock(); startLoop(); });
-document.addEventListener('visibilitychange', () => { clearInput(); resetClock(); if(role==='HOST'){remoteInputs=Array.from({length:4},zeroKeys);pauseSync();} });
+document.addEventListener('visibilitychange', () => { clearInput(); resetClock(); if(ip&&!document.hidden)queueMicrotask(()=>{if(ip)window.KOTRAudio?.pause()}); if(role==='HOST'){remoteInputs=Array.from({length:4},zeroKeys);pauseSync();} });
 document.querySelectorAll('.t-btn[data-key]').forEach(btn => {
   btn.style.touchAction = 'none';
   btn.addEventListener('pointerdown', e => {
-    if (gameState !== 'PLAYING' || document.hidden || e.button !== 0) return;
+    if (ip || gameState !== 'PLAYING' || document.hidden || e.button !== 0 || jp===e.pointerId || heldPointers.has(e.pointerId)) return;
     e.preventDefault();
     try { btn.setPointerCapture(e.pointerId); } catch(err) { return; }
     heldPointers.set(e.pointerId,btn.dataset.key); syncInput(); SFX.init();
   });
-  const release = e => { heldPointers.delete(e.pointerId); syncInput(); };
+  const release = e => { if(heldPointers.get(e.pointerId)===btn.dataset.key){heldPointers.delete(e.pointerId);syncInput()} };
   for (const type of ['pointerup','pointercancel','lostpointercapture']) btn.addEventListener(type,release);
 });
 
@@ -2156,7 +2171,7 @@ function stopLoop() { loopActive = false; if (rafId !== null) cancelAnimationFra
 function mainLoop(now) {
   rafId = null;
   if (!loopActive) return;
-  if (gameState === 'PLAYING' && !document.hidden && !netPaused) {
+  immersionUI();if (gameState === 'PLAYING' && !document.hidden && !netPaused && !ip) {
     if (role === 'HOST' || role === 'SOLO') {
       const dt = lastFrame === null ? 0 : Math.max(0,now-lastFrame);
       accumulator = Math.min(accumulator + dt, STEP_MS * MAX_STEPS);
@@ -2211,8 +2226,8 @@ let campaignStage=null, campaignDone=false, campaignWaves=null;
 const campaignKey='KOTR_campaign_v1';
 function readCampaign(){try{const s=equipmentStore().read();return {version:1,stars:s.stars,coins:s.earned-s.spent}}catch{return {version:1,stars:{},coins:0,blocked:true}}}
 function activeWaves(){return campaignStage&&role==='SOLO'?campaignWaves:WAVES}
-function selectCampaign(id){if(saveBusy||gameState!=='LOBBY'||readCampaign().blocked||!Campaign.unlocked(readCampaign(),id))return false;cleanupPeer();role='SOLO';mySlot=0;campaignStage=Campaign.stages[id-1];beginMatch();return true}
-async function settleCampaign(win){if(!win||!campaignAuthorized||world.waveIdx!==4||world.enemies.length!==0||role!=='SOLO'||!campaignStage||campaignDone||saveBusy)return null;const id=campaignStage.id,ticks=world.tick,survivors=world.players.filter(p=>p.hp>0).length;campaignAuthorized=false;saveBusy=true;try{const s=await refreshSave(),r=Campaign.complete(s,id,{victory:true,ticks,survivors});if(!r)return null;const t=await safety().locked.transact(s.rev,{type:'clear',stage:id,stars:r.stars});if(!t.ok)return null;saveCache=t.save;campaignDone=true;return {...r,save:{...t.save,coins:t.balance}}}catch{return null}finally{saveBusy=false}}
+function selectCampaign(id){if(window.KOTRAudio)window.KOTRAudio.sfx('menu_confirm');if(saveBusy||gameState!=='LOBBY'||readCampaign().blocked||!Campaign.unlocked(readCampaign(),id))return false;cleanupPeer();role='SOLO';mySlot=0;campaignStage=Campaign.stages[id-1];beginMatch();return true}
+async function settleCampaign(win){if(!win||!campaignAuthorized||world.waveIdx!==4||world.enemies.length!==0||role!=='SOLO'||!campaignStage||campaignDone||saveBusy)return null;const id=campaignStage.id,ticks=world.tick,survivors=world.players.filter(p=>p.hp>0).length;campaignAuthorized=false;saveBusy=true;try{const s=await refreshSave(),r=Campaign.complete(s,id,{victory:true,ticks,survivors});if(!r)return null;const t=await safety().locked.transact(s.rev,{type:'clear',stage:id,stars:r.stars});if(!t.ok)return null;saveCache=t.save;campaignDone=true;emitSFX('clear');return {...r,save:{...t.save,coins:t.balance}}}catch{return null}finally{saveBusy=false}}
 const Equipment=(()=>{
 'use strict';
 const slots=['weapon','helmet','armor','bracer','boots','accessory'];
@@ -2300,10 +2315,10 @@ async function mobileNavigate(page){if(saveBusy||gameState!=='LOBBY')return;if(p
 function watchSave(key,read,apply,win=window){let rev=-1,active=true;const on=async e=>{if(e.key!==key||e.newValue===null)return;try{const s=await read();if(active&&s&&Number.isSafeInteger(s.rev)&&s.rev>rev){rev=s.rev;apply(s)}}catch{}};win.addEventListener('storage',on);return()=>{active=false;win.removeEventListener('storage',on)}}
 const stopSaveWatch=watchSave('KOTR_equipment_v1',()=>safety().locked.read(),s=>{if(saveCache&&s.rev<=saveCache.rev)return;saveCache=s;if(!saveBusy&&gameState==='LOBBY'&&!document.getElementById('campaignMap').hidden){if(mobilePage==='gear')renderEquipment();else if(mobilePage==='map')renderCampaign()}});
 
-async function equipmentAction(op,rev){if(gameState!=='LOBBY'||saveBusy||op.type==='clear')return {ok:false,reason:'state'};saveBusy=true;try{const r=await safety().locked.transact(rev,op);await refreshSave();return r}catch(e){saveCache=null;return {ok:false,reason:String(e)}}finally{saveBusy=false}}
+async function equipmentAction(op,rev){if(gameState!=='LOBBY'||saveBusy||op.type==='clear')return {ok:false,reason:'state'};saveBusy=true;try{const r=await safety().locked.transact(rev,op);await refreshSave();if(r&&r.ok&&window.KOTRAudio){const id=op.type==='upgrade'?'equip_upgrade':op.type==='equip'||op.type==='unequip'?'equip_open':op.type==='level'?'level_up':null;if(id)window.KOTRAudio.sfx(id)}return r}catch(e){saveCache=null;return {ok:false,reason:String(e)}}finally{saveBusy=false}}
 async function openCampaign(){if(saveBusy||gameState!=='LOBBY')return;saveBusy=true;try{await refreshSave()}catch{saveCache=null}finally{saveBusy=false}if(gameState==='LOBBY')renderCampaign()}
 function saveCenter(){mobilePage='save';const p=document.getElementById('campaignMap');p.innerHTML='';const status=document.createElement('p');p.appendChild(status);status.textContent='存檔安全中心：'+(saveCache?'序號 '+saveCache.rev:'未就緒或損壞');const box=document.createElement('textarea');p.appendChild(box);function button(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=async()=>{if(saveBusy||gameState!=='LOBBY')return;saveBusy=true;try{await f();status.textContent='完成'}catch(e){status.textContent='拒絕：'+e.message}finally{saveBusy=false}};p.appendChild(b)}button('健康診斷',async()=>{await refreshSave();box.value='三層存檔已核對，序號 '+saveCache.rev});button('匯出存檔',async()=>{box.value=await safety().transfer.export()});button('匯入存檔',async()=>{if(!saveCache)throw Error('請先診斷');await safety().transfer.import(box.value,saveCache.rev);await refreshSave()});button('返回地圖',async()=>{await refreshSave();renderCampaign()})}
-function renderEquipment(message=''){mobilePage='gear';const panel=document.getElementById('campaignMap');panel.innerHTML='';function text(t){const e=document.createElement('p');e.textContent=t;panel.appendChild(e)}function button(t,fn,disabled=false){const e=document.createElement('button');e.textContent=t;e.onclick=fn;e.disabled=disabled;panel.appendChild(e)}button('返回世界地圖',renderCampaign);let s;try{s=equipmentStore().read()}catch{text('存檔異常，禁止覆蓋');return}const act=async op=>{const r=await equipmentAction(op,s.rev);renderEquipment(r.ok?'完成':'操作失敗：'+r.reason)};text('貨幣 '+(s.earned-s.spent)+' '+message);Equipment.roles.forEach((n,r)=>button(n,()=>{equipmentRole=r;renderEquipment()}));const r=equipmentRole;text('永久等級 '+s.levels[r]);button('升級 '+30*s.levels[r],()=>act({type:'level',role:r}),s.levels[r]>=16);for(const slot of Equipment.slots){text(slot+'：'+(s.equipped[r][slot]||'未裝備'));if(s.equipped[r][slot])button('卸下',()=>act({type:'unequip',role:r,slot}))}for(const a of Equipment.items){const owned=Object.hasOwn(s.owned,a.id),e=document.createElement('div');e.innerHTML=Equipment.icon(a.id);const label=document.createElement('span');label.textContent=a.name+' '+Equipment.rarity[a.rarity]+(owned?' +'+s.owned[a.id]:' 未取得');e.appendChild(label);panel.appendChild(e);if(owned){button('穿戴',()=>act({type:'equip',role:r,id:a.id}),a.role!==null&&a.role!==r);button('強化 '+20*(a.rarity+1)*(s.owned[a.id]+1),()=>act({type:'upgrade',id:a.id}),s.owned[a.id]>=5)}else{text('首通第 '+(a.id>40?(a.id-40)*5:a.id)+' 關取得')}}}
+function renderEquipment(message=''){mobilePage='gear';window.KOTRAudio&&window.KOTRAudio.sfx('equip_open');const panel=document.getElementById('campaignMap');panel.innerHTML='';function text(t){const e=document.createElement('p');e.textContent=t;panel.appendChild(e)}function button(t,fn,disabled=false){const e=document.createElement('button');e.textContent=t;e.onclick=fn;e.disabled=disabled;panel.appendChild(e)}button('返回世界地圖',renderCampaign);let s;try{s=equipmentStore().read()}catch{text('存檔異常，禁止覆蓋');return}const act=async op=>{const r=await equipmentAction(op,s.rev);renderEquipment(r.ok?'完成':'操作失敗：'+r.reason)};text('貨幣 '+(s.earned-s.spent)+' '+message);Equipment.roles.forEach((n,r)=>button(n,()=>{equipmentRole=r;renderEquipment()}));const r=equipmentRole;text('永久等級 '+s.levels[r]);button('升級 '+30*s.levels[r],()=>act({type:'level',role:r}),s.levels[r]>=16);for(const slot of Equipment.slots){text(slot+'：'+(s.equipped[r][slot]||'未裝備'));if(s.equipped[r][slot])button('卸下',()=>act({type:'unequip',role:r,slot}))}for(const a of Equipment.items){const owned=Object.hasOwn(s.owned,a.id),e=document.createElement('div');e.innerHTML=Equipment.icon(a.id);const label=document.createElement('span');label.textContent=a.name+' '+Equipment.rarity[a.rarity]+(owned?' +'+s.owned[a.id]:' 未取得');e.appendChild(label);panel.appendChild(e);if(owned){button('穿戴',()=>act({type:'equip',role:r,id:a.id}),a.role!==null&&a.role!==r);button('強化 '+20*(a.rarity+1)*(s.owned[a.id]+1),()=>act({type:'upgrade',id:a.id}),s.owned[a.id]>=5)}else{text('首通第 '+(a.id>40?(a.id-40)*5:a.id)+' 關取得')}}}
 
 const campaignImages=new Map();
 function campaignBackground(){if(!campaignStage||role!=='SOLO'||typeof Image==='undefined')return false;const theme=campaignStage.theme;let im=campaignImages.get(theme);if(!im){im=new Image();campaignImages.set(theme,im);im.src='data:image/svg+xml,'+encodeURIComponent(ART[theme]);}if(!im.complete||!im.naturalWidth)return false;ctx.drawImage(im,0,0,CANVAS_W,CANVAS_H);return true}
@@ -2315,5 +2330,6 @@ renderHUD();
 renderCanvas();
 startLoop();
 </script>
-<button id="kotr-audio-open" type="button" style="min-width:44px;min-height:44px" onclick="window.KOTRAudio&&window.KOTRAudio.open()">音訊設定</button><style>#kotr-audio-panel{max-width:92vw;color:#f4e8cf;background:#211d19;padding:12px}#kotr-audio-panel label{display:block;min-height:44px}#kotr-audio-panel input,#kotr-audio-panel button{min-height:44px;min-width:44px}</style><script>(async()=>{const b=Uint8Array.from(atob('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'),c=>c.charCodeAt(0)),s=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text(),e=document.createElement('script');e.textContent=s;document.body.append(e)})().catch(e=>console.error('KOTR audio init',e));</script></body>
+<button id="kotr-audio-open" type="button" style="min-width:44px;min-height:44px" onclick="window.KOTRAudio&&window.KOTRAudio.open()">音訊設定</button><style>#kotr-audio-panel{max-width:92vw;color:#f4e8cf;background:#211d19;padding:12px}#kotr-audio-panel label{display:block;min-height:44px}#kotr-audio-panel input,#kotr-audio-panel button{min-height:44px;min-width:44px}</style><script>(async()=>{const b=Uint8Array.from(atob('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'),c=>c.charCodeAt(0)),s=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text(),e=document.createElement('script');e.textContent=s;document.body.append(e)})().catch(e=>console.error('KOTR audio init',e));</script><script>(()=>{const d=document,r=d.documentElement,b=d.getElementById('immersive'),o=screen.orientation,k='KOTR_immersive_v1';let busy=false,native=false,on=false;function release(){for(const el of d.querySelectorAll('.t-btn'))for(const id of [...heldPointers.keys()])try{if(el.hasPointerCapture(id))el.releasePointerCapture(id)}catch{}clearInput();resetClock()}function paint(v){if(!v&&ip)setImmPause(false);on=v;r.classList.toggle('immersive',v);b.setAttribute('aria-pressed',String(v));b.textContent=v?'退出沉浸':'沉浸模式';release()}function save(v){try{localStorage.setItem(k,v?'1':'0')}catch{}}function unlock(){try{o?.unlock?.()}catch{}}async function toggle(){if(busy)return;busy=true;try{if(on){if(d.fullscreenElement){try{await d.exitFullscreen()}catch{return}}native=false;unlock();paint(false);save(false)}else{paint(true);save(true);try{await r.requestFullscreen();native=!!d.fullscreenElement;if(native)try{await o?.lock?.('landscape')}catch{}}catch{native=false}}}finally{busy=false}}b.onclick=toggle;d.addEventListener('fullscreenchange',()=>{if(d.fullscreenElement===r){native=true;paint(true)}else if(native){native=false;unlock();paint(false);save(false)}else release()});window.addEventListener('orientationchange',release);d.addEventListener('visibilitychange',release);window.addEventListener('pagehide',()=>{release();unlock()});try{if(localStorage.getItem(k)==='1')paint(true)}catch{}})();
+</script></body>
 </html>
