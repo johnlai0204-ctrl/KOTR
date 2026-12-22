@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>圓桌武士：P2P 4人連線版 v0.2-preview.1 A1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>圓桌武士：P2P 4人連線版 v0.2-preview.1 A11</title>
   <!-- 引入 PeerJS (WebRTC P2P 免伺服器直連) -->
   <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
   <!-- 引入復古像素字體與中文字體支援 -->
@@ -404,7 +404,15 @@
       .touch-controls { display: flex; }
       .legend-desktop { display: none; }
     }
-  </style>
+  #campaignMap svg{width:32px;height:32px;vertical-align:middle}#campaignMap button{white-space:normal;max-width:100%}#campaignMap{max-height:40vh;overflow:auto;text-align:left}#campaignMap section{padding:6px}#campaignMap button{min-width:44px;min-height:44px;margin:3px} @media (orientation:landscape){#campaignMap{max-height:28vh}}
+/* A11: responsive layout; canvas logical coordinates unchanged. */
+button,.t-btn{min-width:44px;min-height:44px}button:focus-visible{outline:2px solid #f5c542;outline-offset:2px}button:disabled{opacity:.5}.skill-summary{font:11px/1.3 sans-serif;color:#e8d9b7}.energy-track{height:5px;background:#151a22;border-radius:3px;overflow:hidden}.energy-track i{display:block;height:100%;background:#70b7ef}.skill-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.skill-list span{overflow-wrap:anywhere;font-size:10px}.mobile-nav{display:none}#campaignMap textarea{width:100%;min-height:110px;user-select:text;-webkit-user-select:text;resize:vertical;background:#171412;color:#f0e3c6;border:1px solid #6e583f}#campaignMap button{margin:3px;padding:6px;background:#3a3028;color:#f0e3c6;border:1px solid #8c7021;border-radius:6px}#campaignMap section{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#campaignMap section h3{grid-column:1/-1;margin:6px 0}#campaignMap section button{margin:0;padding:4px;min-width:0}#campaignMap section button:disabled{color:#b8ad98}
+@media(max-width:720px),(pointer:coarse) and (max-width:1000px){
+body{justify-content:flex-start;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}.arcade-shell{padding:6px;gap:5px;max-width:100%;min-width:0}.hud-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px}.player-card{min-width:0;padding:4px;gap:2px}.p-top{font-size:11px;flex-wrap:wrap;gap:2px}.p-stats{font:10px sans-serif}.status-badge{font-size:9px}.canvas-frame{flex:none;border-width:2px}.mini-tools{top:3px;right:3px}.mini-btn{padding:4px;font-size:10px}.overlay{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);padding:8px;overflow:auto;align-items:flex-start;z-index:30}.modal-card{margin:auto 0;max-height:none;padding:12px;min-width:0}.game-title{font-size:22px}.game-sub{font-size:11px;margin-bottom:8px}.btn-row{gap:6px;margin-bottom:8px}.btn-arcade{padding:7px 10px;font-size:13px}.join-box{flex-wrap:wrap}.join-input{min-height:44px;user-select:text;-webkit-user-select:text}.touch-controls{display:flex;gap:8px;padding:4px 0;align-items:center;justify-content:space-between;touch-action:none}.touch-pad,.touch-actions{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px}.t-btn,.t-btn.act{width:44px;height:44px;border-radius:9px;font-size:12px;padding:0;touch-action:none}.touch-actions .t-btn[data-key=atk]{background:#63352c}.legend-desktop{display:none}.mobile-nav{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:#d6c5a3;padding:3px 5px;background:#241f1b;border-radius:6px}.mobile-nav button{background:#3a3028;color:#f0e3c6;border:1px solid #6e583f;border-radius:6px}#campaignMap{max-height:48dvh;overscroll-behavior:contain;padding:4px}#campaignMap section{grid-template-columns:repeat(3,minmax(44px,1fr))}#campaignMap section button{min-width:44px}#campaignMap p{overflow-wrap:anywhere;margin:6px 0}#campaignMap>div{overflow-wrap:anywhere}#sysBanner{max-width:95%;white-space:normal;font-size:11px;text-align:center;top:48px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:1000px){.arcade-shell{display:grid;grid-template-columns: minmax(0,1fr) 144px;grid-template-rows:auto auto auto;align-items:start}.hud-bar{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}.canvas-frame{grid-column:1;width:min(100%,calc((100dvh - 120px)*16/9));justify-self:center}.touch-controls{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:6px}.mobile-nav{grid-column:1/-1}.skill-list span{font-size:9px}.overlay{padding:5px}.modal-card{max-width:680px}.game-title{font-size:18px}#campaignMap{max-height:45dvh}#campaignMap section{grid-template-columns:repeat(5,minmax(44px,1fr))}}
+
+</style>
 </head>
 <body>
 
@@ -436,10 +444,10 @@
         <div id="lobbyMainBtns">
 <div style="display:flex;justify-content:center;gap:4px;flex-wrap:wrap"><div style="text-align:center;font-size:11px"><img alt="亞瑟" width="48" height="48" style="image-rendering:pixelated" id="knightPreview0"><div>亞瑟</div></div><div style="text-align:center;font-size:11px"><img alt="蘭斯洛特" width="48" height="48" style="image-rendering:pixelated" id="knightPreview1"><div>蘭斯洛特</div></div><div style="text-align:center;font-size:11px"><img alt="珀西瓦爾" width="48" height="48" style="image-rendering:pixelated" id="knightPreview2"><div>珀西瓦爾</div></div><div style="text-align:center;font-size:11px"><img alt="高文" width="48" height="48" style="image-rendering:pixelated" id="knightPreview3"><div>高文</div></div></div>
           <div class="btn-row">
-            <button class="btn-arcade" id="btnSolo">單機遊玩 (1P + 3 AI)</button>
+            <button class="btn-arcade" id="btnCampaign">世界地圖（單機）</button><button class="btn-arcade" id="btnSolo">單機遊玩 (1P + 3 AI)</button>
             <button class="btn-arcade btn-secondary" id="btnHost">建立房間 (當房主 1P)</button>
           </div>
-          <div class="join-box">
+          <div id="campaignMap" hidden></div><div class="join-box">
             <input type="text" class="join-input" id="joinCodeInput" maxlength="4" placeholder="4碼房號" />
             <button class="btn-arcade btn-secondary" id="btnJoin">加入房間 (2P-4P)</button>
           </div>
@@ -496,18 +504,19 @@
   <div class="touch-controls">
     <div class="touch-pad">
       <div></div>
-      <div class="t-btn" data-key="u">▲</div>
+      <button type="button" class="t-btn" data-key="u">▲</button>
       <div></div>
-      <div class="t-btn" data-key="l">◀</div>
-      <div class="t-btn" data-key="d">▼</div>
-      <div class="t-btn" data-key="r">▶</div>
+      <button type="button" class="t-btn" data-key="l">◀</button>
+      <button type="button" class="t-btn" data-key="d">▼</button>
+      <button type="button" class="t-btn" data-key="r">▶</button>
     </div>
     <div class="touch-actions">
-      <div class="t-btn act" data-key="grd" style="border-color:#f5c542; color:#f5c542;">擋</div>
-      <div class="t-btn act" data-key="jmp" style="border-color:#3498db; color:#7fc8f8;">跳</div>
-      <div class="t-btn act" data-key="atk" style="border-color:#e74c3c; color:#ff9f94;">攻</div><div class="t-btn act" data-key="s1">技1</div><div class="t-btn act" data-key="s2">技2</div><div class="t-btn act" data-key="s3">技3</div>
+      <button type="button" class="t-btn act" data-key="grd" style="border-color:#f5c542; color:#f5c542;">擋</button>
+      <button type="button" class="t-btn act" data-key="jmp" style="border-color:#3498db; color:#7fc8f8;">跳</button>
+      <button type="button" class="t-btn act" data-key="atk" style="border-color:#e74c3c; color:#ff9f94;">攻</button><button type="button" class="t-btn act" data-key="s1">技1</button><button type="button" class="t-btn act" data-key="s2">技2</button><button type="button" class="t-btn act" data-key="s3">技3</button>
     </div>
   </div>
+<nav class="mobile-nav" aria-label="手機工具"><span>左移動 · 右戰技</span><button type="button" onclick="document.getElementById('muteBtn').click()">音效</button></nav>
 </div>
 
 <script>
@@ -694,29 +703,34 @@ function create(){const players=new Map(), armor=new Map();let tick=0;
 function state(id){if(!Number.isInteger(id)||id<0||id>3)throw Error('role');if(!players.has(id))players.set(id,{energy:100,cd:{},shield:0,shieldUntil:0,fx:null});return players.get(id)}
 function targets(p,d,enemies){const seen=new Set();return enemies.filter(e=>{if(!e||!Number.isFinite(e.hp)||e.hp<=0||!Number.isFinite(e.x)||!Number.isFinite(e.y)||!['number','string'].includes(typeof e.id)||seen.has(e.id))return false;const dx=(e.x-p.x)*p.facing;if(Math.abs(e.y-p.y)>d.width||(d.mode==='area'?Math.abs(dx)>d.range:dx<0||dx>d.range))return false;seen.add(e.id);return true}).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))}
 function plan(p,id,enemies){const d=defs.find(x=>x.id===id);if(!d||!p||p.id!==d.role||!Number.isFinite(p.hp)||p.hp<=0||!Number.isFinite(p.atk)||p.atk<=0||!Number.isFinite(p.x)||!Number.isFinite(p.y)||![1,-1].includes(p.facing)||!['idle','walk','guard'].includes(p.state)||!Array.isArray(enemies))return null;const s=state(p.id);if(s.energy<d.cost||(s.cd[id]||0)>tick)return null;let t=targets(p,d,enemies);if(['single','multi','break'].includes(d.mode))t=t.slice(0,1);if(d.mode==='pierce')t=t.slice(0,3);if(d.mode!=='shield'&&!t.length)return null;if(d.mode==='shield'&&s.shield>0)return null;return {d,s,t}}
-function cast(p,id,enemies){const q=plan(p,id,enemies);if(!q)return null;const {d,s,t}=q;s.energy-=d.cost;s.cd[id]=tick+d.cd;s.fx={id,start:tick,end:tick+24};const events=[];if(d.mode==='shield'){s.shield=Math.round(p.maxHp*.3);s.shieldUntil=tick+180;}else for(const e of t){let hp=e.hp;for(let i=0;i<d.hits&&hp>0;i++){const damage=Math.min(hp,Math.max(1,Math.round(p.atk*d.mult*(armor.get(e.id)>tick?1.2:1))));hp-=damage;events.push({target:e.id,damage,hit:i+1,killed:hp===0});}if(d.mode==='break')armor.set(e.id,tick+180)}return {id,events,shield:s.shield}}
+function cast(p,id,enemies){const q=plan(p,id,enemies);if(!q)return null;const {d,s,t}=q;s.energy-=d.cost;s.cd[id]=tick+d.cd;s.fx={id,start:tick,end:tick+24};const events=[];if(d.mode==='shield'){s.shield=Math.round(p.maxHp*.3);s.shieldUntil=tick+180;}else for(const e of t){let hp=e.hp;for(let i=0;i<d.hits&&hp>0;i++)events.push({target:e.id,hit:i+1,mult:d.mult,ignoreArmor:d.mode==='break'});if(d.mode==='break')armor.set(e.id,tick+180)}return {id,events,shield:s.shield}}
+function resolve(p,event){if(!p||!event||!Number.isFinite(p.atk)||!Number.isFinite(event.mult)||event.mult<=0)return 0;const armored=!event.ignoreArmor&&armor.get(event.target)>tick;return Math.max(1,Math.round(p.atk*event.mult*(armored?1.2:1)))}
+function outgoing(p,e,base){if(!p||!e||!Number.isFinite(base)||base<0)return 0;return Math.round(base*(armor.get(e.id)>tick?1.2:1))}
+function cancel(id){const s=state(id);s.fx=null}
 function absorb(id,damage){if(!Number.isFinite(damage)||damage<0)throw Error('damage');const s=state(id),n=Math.min(s.shield,damage);s.shield-=n;return damage-n}
 function step(){tick++;for(const s of players.values()){if(tick%6===0)s.energy=Math.min(100,s.energy+1);if(s.shieldUntil<=tick)s.shield=0;if(s.fx&&s.fx.end<=tick)s.fx=null;}for(const [id,end] of armor)if(end<=tick)armor.delete(id)}
 function ai(p,enemies){if(!p||p.mode!=='BOT_AI')return null;const ds=defs.filter(d=>d.role===p.id).reverse();for(const d of ds){if(d.mode==='shield'&&!(p.hp<p.maxHp*.4))continue;const q=plan(p,d.id,enemies);if(q&&(d.mode!=='area'||q.t.length>=2))return d.id}return null}
 function pose(id){const f=state(id).fx;if(!f)return null;const d=defs.find(x=>x.id===f.id),t=(tick-f.start)/24;return {weapon:d.weapon,angle:Math.sin(t*Math.PI)*({sword:1.8,saber:2.5,axe:3.1,spear:.5,shield:.2}[d.weapon]),reach:d.range*t,alpha:1-t,mode:d.mode}}
-return {state,cast,absorb,step,ai,pose,get tick(){return tick}}}
+return {state,cast,resolve,outgoing,cancel,absorb,step,ai,pose,get tick(){return tick}}}
 return {defs,create};
 })();
 
 let skillEngine=SkillKit.create();const skillJobs=new Map();
 function validSkillView(v){return v===undefined||(record(v)&&Object.keys(v).length===4&&Number.isInteger(v.energy)&&v.energy>=0&&v.energy<=100&&Number.isInteger(v.shield)&&v.shield>=0&&v.shield<=120&&Array.isArray(v.cd)&&v.cd.length===3&&v.cd.every(x=>Number.isInteger(x)&&x>=0&&x<=300)&&Number.isInteger(v.fx)&&v.fx>=0&&v.fx<=24);}
 function updateSkillView(p){const s=skillEngine.state(p.id);p.skillView={energy:s.energy,shield:s.shield,cd:SkillKit.defs.filter(d=>d.role===p.id).map(d=>Math.max(0,(s.cd[d.id]||0)-skillEngine.tick)),fx:s.fx?Math.max(0,s.fx.end-skillEngine.tick):0};}
-function skillHUD(p){const v=p.skillView;if(!v)return '';return `<div>EN ${v.energy} · 盾 ${v.shield}</div><div>${SkillKit.defs.filter(d=>d.role===p.id).map((d,i)=>`${i+1}.${d.name} ${v.cd[i]?Math.ceil(v.cd[i]/60)+'s':'OK'}`).join(' / ')}</div>`;}
-function skillDamage(p,event){const e=world.enemies.find(e=>e.id===event.target);if(!e||e.hp<=0)return;const damage=Math.min(e.hp,event.damage);e.hp-=damage;e.hurtTimer=14;e.state='hurt';addFX(e.x,e.y,48,`-${damage}`,'#ffdd57',32);emitSFX('hit');if(e.hp===0){gainExp(p,e.type==='boss'?250:e.type==='shield'?65:40);if(e.type==='boss'||Math.random()<.38){const type=e.type==='boss'?'big_chicken':Math.random()<.35?'big_chicken':Math.random()<.6?'coin':'apple';world.items.push({id:world.nextEntityId++,type,x:e.x,y:e.y,z:10,vz:5});}}}
-function skillUpdate(p,inp){let job=skillJobs.get(p.id);if(job){if(p.state==='hurt'||p.state==='dead'){skillJobs.delete(p.id);return false;}const age=skillEngine.tick-job.start;for(const e of job.events)if((e.hit-1)*6===age)skillDamage(p,e);if(age>=24){skillJobs.delete(p.id);p.state='idle';p.stateTimer=0;}return true;}
+function skillHUD(p){const v=p.skillView;if(!v)return '';const en=Math.max(0,Math.min(100,v.energy));return `<div class="skill-summary">能量 ${en}/100 · 盾 ${v.shield}</div><div class="energy-track"><i style="width:${en}%"></i></div><div class="skill-list">${SkillKit.defs.filter(d=>d.role===p.id).map((d,i)=>`<span>${i+1}.${d.name} ${v.cd[i]?Math.ceil(v.cd[i]/60)+'秒':'就緒'}</span>`).join('')}</div>`;}
+function skillDamage(p,event){const e=world.enemies.find(e=>e.id===event.target);if(!e||e.hp<=0)return;const resolved=skillEngine.resolve(p,event);if(!resolved)return;const rawDamage=skillEngine.outgoing(p,e,resolved);const mitigated=EnemyAI.shieldMitigation(e,rawDamage,p.x);const damage=Math.min(e.hp,mitigated);e.hp-=damage;
+if(event.ignoreArmor&&e.type==='shield')EnemyAI.applyGuardBreak(e,180);e.hurtTimer=14;e.state='hurt';addFX(e.x,e.y,48,`-${damage}`,'#ffdd57',32);emitSFX('hit');if(e.hp===0){gainExp(p,e.type==='boss'?250:e.type==='shield'?65:40);if(e.type==='boss'||Math.random()<.38){const type=e.type==='boss'?'big_chicken':Math.random()<.35?'big_chicken':Math.random()<.6?'coin':'apple';world.items.push({id:world.nextEntityId++,type,x:e.x,y:e.y,z:10,vz:5});}}}
+function skillUpdate(p,inp){let job=skillJobs.get(p.id);if(job){if(p.state==='hurt'||p.state==='dead'){skillJobs.delete(p.id);skillEngine.cancel(p.id);updateSkillView(p);return false;}const age=skillEngine.tick-job.start;for(const e of job.events)if((e.hit-1)*6===age)skillDamage(p,e);if(age>=24){skillJobs.delete(p.id);p.state='idle';p.stateTimer=0;}return true;}
 if(p.z!==0||p.stateTimer>0)return false;
-const id=p.mode==='BOT_AI'?skillEngine.ai(p,world.enemies):[1,2,3].filter(i=>inp['s'+i]).map(i=>`r${p.id}s${i}`)[0];if(!id)return false;
+const id=p.mode==='BOT_AI'?(inp&&inp.skillId||null):[1,2,3].filter(i=>inp['s'+i]).map(i=>`r${p.id}s${i}`)[0];if(!id)return false;
 const r=skillEngine.cast(p,id,world.enemies);if(!r)return false;
 if(id==='r1s2'){const limit=world.camX+CANVAS_W-32;let x=Math.max(world.camX+32,Math.min(limit,p.x+p.facing*60));for(const e of world.enemies)if(e.hp>0&&Math.abs(e.y-p.y)<28&&(e.x-p.x)*p.facing>0&&(e.x-x)*p.facing<24)x=p.facing>0?Math.max(p.x,Math.min(x,e.x-24)):Math.min(p.x,Math.max(x,e.x+24));p.x=x;}
 p.state='idle';p.stateTimer=0;skillJobs.set(p.id,{start:skillEngine.tick,events:r.events});for(const e of r.events)if(e.hit===1)skillDamage(p,e);emitSFX('slash');return true;}
 function drawSkillFX(p){const v=p.skillView;if(!v||!v.fx)return;ctx.save();ctx.globalAlpha=v.fx/24;ctx.strokeStyle=['#f5c542','#7fc8f8','#ff9f94','#d0aaff'][p.id];ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.x-world.camX,p.y-p.z-35,40+(24-v.fx),p.facing===1?-1.2:1.9,p.facing===1?1.2:4.4);ctx.stroke();ctx.restore();}
 
 function resetWorld() {
+  campaignAuthorized=false; campaignDone=false; campaignWaves=campaignStage?JSON.parse(JSON.stringify(campaignStage.waves)):null;
   skillEngine=SkillKit.create(); skillJobs.clear();
   world.camX = 0;
   world.locked = false;
@@ -729,7 +743,7 @@ function resetWorld() {
   world.fx = [];
   world.nextEntityId = 1;
 
-  WAVES.forEach(w => { w.spawned = false; w.cleared = false; });
+  activeWaves().forEach(w => { w.spawned = false; w.cleared = false; });
 
   world.players = KNIGHT_DEFS.map((def, i) => {
     const isHuman = (role === "SOLO" && i === 0) ||
@@ -765,6 +779,7 @@ function resetWorld() {
     };
   });
 
+  if(role==='SOLO'&&campaignStage){try{const s=equipmentStore().read();for(const p of world.players){const b=Equipment.bonuses(s,p.id);p.hp+=b.hp;p.maxHp+=b.hp;p.atk+=b.attack}}catch{}}
   world.players.forEach(updateSkillView);
   // 在地上放一隻大烤雞示範「劈開拆分」
   world.items.push({
@@ -781,7 +796,8 @@ const safeSend=(c,m)=>{try{if(c&&c.open)c.send(m)}catch(e){}};
 const zeroKeys=()=>Object.fromEntries(Object.keys(localKeys).map(k=>[k,0]));
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const bounded=(x,min,max)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max;
-function validInput(k){return record(k)&&Object.keys(k).length===Object.keys(localKeys).length&&Object.keys(localKeys).every(n=>Object.hasOwn(k,n)&&(k[n]===0||k[n]===1));}
+function normalizeInput(k){if(!record(k))return null;const old=['l','r','u','d','atk','jmp','grd'],all=Object.keys(localKeys),keys=Object.keys(k);if(!(keys.length===old.length&&old.every(n=>Object.hasOwn(k,n))||keys.length===all.length&&all.every(n=>Object.hasOwn(k,n))))return null;if(!keys.every(n=>k[n]===0||k[n]===1))return null;return Object.fromEntries(all.map(n=>[n,Object.hasOwn(k,n)?k[n]:0]));}
+function validInput(k){return normalizeInput(k)!==null;}
 const tokenOK=t=>typeof t==='string'&&/^[a-f0-9]{64}$/.test(t);
 function newToken(){try{return Array.from(globalThis.crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return null}}
 let reconnectTokens=Object.create(null), pendingTokens=Object.create(null), pendingExpiry=Object.create(null), resumeCleared=new Set(), clientPending=null;
@@ -902,7 +918,7 @@ function startHost() {
       if(!active()||!record(data))return;
       if(data.t==='resumeAck'&&Object.keys(data).length===2&&data.resume===credential&&(pendingTokens[assigned]===credential||reservations[assigned]===credential)){reservations[assigned]=credential;delete pendingTokens[assigned];delete pendingExpiry[assigned];safeSend(conn,{t:'resumeCommit',resume:credential});}
       else if(data.t==='hb'&&Object.keys(data).length===1)peerLastSeen[assigned]=Date.now();
-      else if(data.t==='in'&&Object.keys(data).length===3&&data.match===matchId&&validInput(data.k)){peerLastSeen[assigned]=Date.now();remoteInputs[assigned]=gameState==='PLAYING'&&!netPaused?{...data.k}:zeroKeys();}
+      else if(data.t==='in'&&Object.keys(data).length===3&&data.match===matchId&&validInput(data.k)){peerLastSeen[assigned]=Date.now();const normalized=normalizeInput(data.k);remoteInputs[assigned]=gameState==='PLAYING'&&!netPaused?normalized:zeroKeys();}
     });
     conn.on("close",()=>{if(active())handlePeerDisconnect(assigned,conn)});
     conn.on("error",()=>{if(active())handlePeerDisconnect(assigned,conn)});
@@ -1029,6 +1045,8 @@ function beginMatch() {
 }
 
 function backToLobby() {
+  if(saveBusy)return;
+  campaignAuthorized=false; campaignStage=null; campaignWaves=null; campaignDone=false;
   clearInput(); resetClock();
   cleanupPeer();
   role = "NONE";
@@ -1041,14 +1059,300 @@ function backToLobby() {
 }
 
 function showEndScreen(isWin) {
+  const pendingResult=settleCampaign(isWin);
   clearInput(); resetClock();
   gameState = isWin ? "VICTORY" : "GAMEOVER";
   endOverlay.classList.remove("hidden");
   document.getElementById("endTitle").textContent = isWin ? "王國和平！大獲全勝！" : "全軍覆沒...";
   document.getElementById("endSub").textContent = isWin ? "圓桌騎士成功擊敗黑騎士！" : "再調整策略挑戰一次吧！";
   const summary = world.players.map(p => `${p.name} LV.${p.lv} (${p.score}分)`).join(" ｜ ");
-  document.getElementById("endStats").textContent = summary;
+  document.getElementById("endStats").textContent=summary;
+  pendingResult.then(r=>{if(gameState==='VICTORY')document.getElementById('endStats').textContent=summary+(r?' | ★'+r.stars+' 首通獎勵 '+r.reward+' | 貨幣 '+r.save.coins:campaignStage?' | 進度未確認':'')});
 }
+
+
+// A6.1: authoritative deterministic AI; driven only by existing fixed-step simulation.
+const AIController = (() => {
+'use strict';
+
+// Deterministic, side-effect-free decision module. Called by the existing 60Hz host simulation.
+// It does not own a RAF, timer, network connection, or game-state mutation.
+const ROLE_SKILLS = Object.freeze({
+  0: ['r0s2', 'r0s3', 'r0s1'], // Arthur: shield / area / king strike
+  1: ['r1s3', 'r1s2', 'r1s1'], // Lancelot: multi / dash / phantom
+  2: ['r2s1', 'r2s3', 'r2s2'], // Percival: break / quake / spin
+  3: ['r3s2', 'r3s3', 'r3s1']  // Gawain: piercing sweep / formation / thrust
+});
+
+function finite(n) { return typeof n === 'number' && Number.isFinite(n); }
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+function alive(p) { return p && p.state !== 'dead' && finite(p.hp) && p.hp > 0; }
+
+function validContext(p, world) {
+  return p && Number.isInteger(p.id) && p.id >= 0 && p.id <= 3 &&
+    finite(p.x) && finite(p.y) && finite(p.hp) && finite(p.maxHp) && p.maxHp > 0 &&
+    finite(p.range) && p.range > 0 && [-1, 1].includes(p.facing) &&
+    world && Array.isArray(world.players) && Array.isArray(world.enemies) && Array.isArray(world.items);
+}
+
+function chooseTarget(p, enemies) {
+  const candidates = enemies.filter(e => e && e.hp > 0 && finite(e.x) && finite(e.y));
+  candidates.sort((a, b) => {
+    const score = e => (e.type === 'boss' ? -180 : e.state === 'telegraph' ? -90 : e.type === 'shield' ? -15 : 0) + dist(p, e);
+    return score(a) - score(b) || String(a.id).localeCompare(String(b.id));
+  });
+  return candidates[0] || null;
+}
+
+function nearestHeal(p, items) {
+  return items.filter(it => it && ['apple', 'big_chicken'].includes(it.type) && finite(it.x) && finite(it.y))
+    .sort((a, b) => dist(p, a) - dist(p, b))[0] || null;
+}
+
+function endangeredAlly(p, players) {
+  return players.filter(q => q && q.id !== p.id && alive(q) && q.hp / q.maxHp < 0.3)
+    .sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp))[0] || null;
+}
+
+function canUseSkill(p, target, enemies, skillEngine, defs, skillId) {
+  if (!skillEngine || !Array.isArray(defs) || typeof skillEngine.state !== 'function') return false;
+  const d = defs.find(x => x.id === skillId && x.role === p.id);
+  if (!d) return false;
+  const s = skillEngine.state(p.id);
+  const tick = finite(skillEngine.tick) ? skillEngine.tick : 0;
+  if (s.energy < d.cost || (s.cd[skillId] || 0) > tick) return false;
+  if (d.mode === 'shield') return s.shield <= 0;
+  const hit = enemies.filter(e => e && e.hp > 0 && finite(e.x) && finite(e.y) &&
+    Math.abs(e.y - p.y) <= d.width &&
+    (d.mode === 'area' ? Math.abs(e.x - p.x) <= d.range :
+      (e.x - p.x) * p.facing >= 0 && (e.x - p.x) * p.facing <= d.range));
+  if (!hit.length) return false;
+  if (d.mode === 'pierce') return hit.length >= 1;
+  if (d.mode === 'area' && p.id !== 0) return hit.length >= 2;
+  return true;
+}
+
+function selectSkill(p, target, enemies, allies, skillEngine, defs) {
+  const ids = ROLE_SKILLS[p.id];
+  if (!ids) return null;
+  const allyCritical = allies.some(q => q && q.id !== p.id && alive(q) && q.hp / q.maxHp < 0.25);
+  const selfCritical = p.hp / p.maxHp < 0.4;
+  // Shield is a defensive priority for Arthur; Percival prioritizes armor break on durable targets.
+  for (const id of ids) {
+    const d = defs && defs.find(x => x.id === id);
+    if (!d) continue;
+    if (p.id === 0 && d.mode === 'shield' && !(selfCritical || allyCritical)) continue;
+    if (p.id === 2 && d.mode === 'break' && !(target && (target.type === 'boss' || target.hp > p.atk * 3))) continue;
+    if (p.id === 1 && d.mode === 'single' && target && dist(p, target) < p.range * 0.65) continue;
+    if (canUseSkill(p, target, enemies, skillEngine, defs, id)) return id;
+  }
+  return null;
+}
+
+function decide(p, world, options = {}) {
+  const out = { l: 0, r: 0, u: 0, d: 0, atk: 0, jmp: 0, grd: 0, skillId: null, targetId: null, intent: 'follow' };
+  if (!validContext(p, world) || !alive(p)) { out.intent = 'inactive'; return out; }
+  const allies = world.players.filter(alive);
+  const ratio = p.hp / p.maxHp;
+
+  // Priority 1: obtain nearby healing when critically injured.
+  const heal = ratio < 0.45 ? nearestHeal(p, world.items) : null;
+  if (heal) {
+    out.intent = 'heal';
+    if (heal.x < p.x - 14) out.l = 1; else if (heal.x > p.x + 14) out.r = 1;
+    if (heal.y < p.y - 12) out.u = 1; else if (heal.y > p.y + 12) out.d = 1;
+    if (dist(p, heal) < 55 && heal.type === 'big_chicken') out.atk = 1;
+    return out;
+  }
+
+  // Priority 2: rescue positioning / team support.
+  const ally = endangeredAlly(p, world.players);
+  if (ally && p.id === 0 && options.skillEngine && options.skillDefs) {
+    const shield = 'r0s2';
+    if (canUseSkill(p, null, world.enemies, options.skillEngine, options.skillDefs, shield)) {
+      out.skillId = shield; out.intent = 'protect-ally'; return out;
+    }
+  }
+  if (ally && dist(p, ally) > 75) {
+    out.intent = 'rescue';
+    if (ally.x < p.x - 18) out.l = 1; else if (ally.x > p.x + 18) out.r = 1;
+    if (ally.y < p.y - 14) out.u = 1; else if (ally.y > p.y + 14) out.d = 1;
+    return out;
+  }
+
+  const target = chooseTarget(p, world.enemies);
+  if (!target) {
+    const desiredX = (finite(world.camX) ? world.camX : 0) + 430 + p.id * 24;
+    out.intent = 'follow';
+    if (p.x < desiredX - 20) out.r = 1; else if (p.x > desiredX + 40) out.l = 1;
+    return out;
+  }
+  out.targetId = target.id;
+  const dx = target.x - p.x, dy = target.y - p.y, d = dist(p, target);
+
+  // Priority 3: react to telegraphed threats; role-specific spacing avoids stacking.
+  if (target.state === 'telegraph' && Math.abs(dx) < 105 && Math.abs(dy) < 42) {
+    out.intent = 'defend';
+    if (p.id === 0 || p.id === 2 || ratio < 0.35) out.grd = 1;
+    else { out.jmp = 1; if (dx < 0) out.r = 1; else out.l = 1; }
+    return out;
+  }
+
+  // Priority 4: role-specific skill decision using live range, energy and cooldown.
+  const skillId = options.skillEngine && options.skillDefs
+    ? selectSkill(p, target, world.enemies, allies, options.skillEngine, options.skillDefs) : null;
+  if (skillId) { out.skillId = skillId; out.intent = 'skill'; return out; }
+
+  // Priority 5: distinct role spacing and flank approach.
+  const desired = [p.range * 0.58, p.range * 0.82, p.range * 0.48, p.range * 0.95][p.id];
+  if (Math.abs(dy) > 18) { if (dy < 0) out.u = 1; else out.d = 1; }
+  if (Math.abs(dx) > desired + 12) { if (dx < 0) out.l = 1; else out.r = 1; }
+  else if (Math.abs(dx) < Math.max(22, desired * 0.35)) {
+    // Side-step around the target rather than continuously pushing into its hitbox.
+    if (p.y <= target.y) out.d = 1; else out.u = 1;
+    out.intent = 'flank';
+  } else if (Math.abs(dy) <= 30) {
+    out.atk = 1; out.intent = 'attack';
+  }
+  if (p.id === 2 && ratio > 0.6 && target.type !== 'boss' && d < 100) out.grd = 1;
+  if (p.id === 3 && Math.abs(dx) > p.range && Math.abs(dy) < 30) out.jmp = 1;
+  return out;
+}
+
+function hostDecision(isHost, p, world, options = {}) {
+  if (isHost !== true || !p || p.mode !== 'BOT_AI') return null;
+  const input = decide(p, world, options);
+  return { slot: p.id, tick: Number.isInteger(options.tick) && options.tick >= 0 ? options.tick : 0, input };
+}
+
+function validateHostDecision(packet, players) {
+  if (!packet || !Number.isInteger(packet.slot) || packet.slot < 0 || packet.slot > 3 ||
+      !Number.isInteger(packet.tick) || packet.tick < 0 || !packet.input || !Array.isArray(players)) return false;
+  const p = players.find(x => x && x.id === packet.slot);
+  if (!p || p.mode !== 'BOT_AI') return false;
+  const i = packet.input;
+  if (!['l','r','u','d','atk','jmp','grd'].every(k => i[k] === 0 || i[k] === 1)) return false;
+  if (i.skillId !== null && i.skillId !== undefined && !ROLE_SKILLS[packet.slot].includes(i.skillId)) return false;
+  return typeof i.intent === 'string' && i.intent.length <= 24;
+}
+
+return { ROLE_SKILLS, decide, chooseTarget, canUseSkill, hostDecision, validateHostDecision };
+
+})();
+
+
+// A7.1 enemy AI integration; called only by the existing authoritative 60Hz stepSimulation.
+const EnemyAI = (()=>{
+'use strict';
+
+// A7 standalone enemy combat AI. Pure deterministic decisions; caller supplies the existing 60Hz tick.
+const PROFILES = Object.freeze([
+  ...[
+    ['line_guard','line',1.00,1.00],['flanker','flank',1.02,1.08],['duelist','duel',1.08,0.96],['pursuer','pursue',1.00,1.12],
+    ['ambusher','ambush',1.12,0.90],['captain','command',1.04,1.00],['breaker','break',1.16,0.88],['veteran','counter',1.10,0.94]
+  ].map((v,i)=>({id:i,type:'soldier',name:v[0],style:v[1],damage:v[2],speed:v[3],range:64,windup:24,cooldown:68})),
+  ...[
+    ['wall_shield','wall',1.00,0.90],['counter_shield','counter',1.12,0.88],['advancing_shield','advance',1.04,0.96],['guard_captain','command',1.08,0.90],
+    ['bash_guard','bash',1.18,0.84],['anchor_guard','anchor',1.00,0.82],['hunter_guard','hunt',1.10,0.94],['veteran_guard','counter',1.14,0.90]
+  ].map((v,i)=>({id:8+i,type:'shield',name:v[0],style:v[1],damage:v[2],speed:v[3],range:70,windup:28,cooldown:78,frontGuard:true})),
+  ...[
+    ['bow_raider','ranged',0.92,0.92],['crossbow_raider','ranged_fast',1.00,0.78],['spell_raider','burst',1.12,0.72],['siege_raider','siege',1.28,0.60],
+    ['shadow_raider','ambush',1.16,1.12],['elite_raider','duel',1.20,0.98],['war_raider','command',1.22,0.88],['berserk_raider','berserk',1.34,1.08]
+  ].map((v,i)=>({id:16+i,type:'soldier',name:v[0],style:v[1],damage:v[2],speed:v[3],range:220,windup:30,cooldown:84,ranged:true}))
+]);
+
+const BOSS_TREES = Object.freeze([
+  {id:0,name:'iron_duke',phase2:'guard_break',phase3:'iron_storm',rage:'heavy_slam',range:92,windup:26,cooldown:62},
+  {id:1,name:'crimson_lord',phase2:'double_slash',phase3:'blood_charge',rage:'crimson_burst',range:104,windup:22,cooldown:54},
+  {id:2,name:'ashen_knight',phase2:'ash_wave',phase3:'flame_ring',rage:'ashen_cataclysm',range:180,windup:32,cooldown:72},
+  {id:3,name:'frost_warden',phase2:'frost_line',phase3:'ice_prison',rage:'whiteout',range:190,windup:34,cooldown:76},
+  {id:4,name:'storm_champion',phase2:'thunder_step',phase3:'chain_lightning',rage:'stormfall',range:210,windup:24,cooldown:60},
+  {id:5,name:'black_reaper',phase2:'reap_twice',phase3:'shadow_dash',rage:'soul_harvest',range:118,windup:20,cooldown:50},
+  {id:6,name:'royal_executioner',phase2:'execution_mark',phase3:'wide_cleave',rage:'royal_sentence',range:126,windup:30,cooldown:68},
+  {id:7,name:'dark_knight',phase2:'dark_aegis',phase3:'nightfall',rage:'abyss_break',range:150,windup:24,cooldown:58}
+]);
+
+const finite = Number.isFinite;
+const alive = p => p && p.state !== 'dead' && finite(p.hp) && p.hp > 0;
+const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+function profileFor(id) { return PROFILES.find(p=>p.id===id) || PROFILES[0]; }
+function selectTarget(enemy, players) {
+  const live=players.filter(alive);
+  live.sort((a,b)=>distance(enemy,a)-distance(enemy,b) || a.id-b.id);
+  return live[0] || null;
+}
+function chooseBossTree(id) { return BOSS_TREES[((id%8)+8)%8]; }
+function bossPhase(enemy) {
+  const ratio=enemy.hp/Math.max(1,enemy.maxHp);
+  return ratio<=0.25?3:ratio<=0.60?2:1;
+}
+function decideEnemy(enemy, world, tick) {
+  if (!enemy || !finite(enemy.x) || !finite(enemy.y) || !finite(enemy.hp) || !finite(enemy.maxHp) || enemy.maxHp<=0 || !['soldier','shield','boss'].includes(enemy.type) || !world || !Array.isArray(world.players) || !Number.isInteger(tick) || tick<0) return {intent:'invalid'};
+  if (!alive(enemy)) return {intent:'inactive'};
+  const p=(Number.isInteger(enemy.aiAssistTargetId) && enemy.aiAssistUntil>=tick ? world.players.find(x=>x.id===enemy.aiAssistTargetId && alive(x)) : null) || selectTarget(enemy,world.players);
+  if (!p) return {intent:'hold'};
+  const dx=p.x-enemy.x, dy=p.y-enemy.y, d=distance(enemy,p);
+  const boss=enemy.type==='boss';
+  const profile=profileFor(Number.isInteger(enemy.aiProfileId)?enemy.aiProfileId:0);
+  if (boss) {
+    const tree=chooseBossTree(Number.isInteger(enemy.bossTreeId)?enemy.bossTreeId:0);
+    const phase=bossPhase(enemy), rage=enemy.hp/enemy.maxHp<=0.25;
+    return {intent:'boss_'+(rage?tree.rage:phase===3?tree.phase3:phase===2?tree.phase2:'approach'),targetId:p.id,treeId:tree.id,phase,rage,telegraph:true,windup:Math.max(10,tree.windup-(rage?6:0)),range:tree.range,chain:phase>=2?2:1,face:dx>=0?1:-1};
+  }
+  if (profile.ranged && d>profile.range*0.55) return {intent:'ranged_telegraph',targetId:p.id,telegraph:true,windup:profile.windup,range:profile.range,damageScale:profile.damage,face:dx>=0?1:-1};
+  if (enemy.type==='shield' || profile.frontGuard) {
+    const frontal=(dx* (enemy.facing||1))>=0;
+    if (frontal && d<115) return {intent:'shield_guard',targetId:p.id,frontGuard:true,counter:d<profile.range+8,face:dx>=0?1:-1};
+  }
+  const allies=(world.enemies||[]).filter(e=>e!==enemy&&alive(e)&&distance(e,p)<180);
+  if (profile.style==='command' && allies.length) return {intent:'coordinate',targetId:p.id,allyIds:allies.slice(0,3).map(e=>e.id),face:dx>=0?1:-1};
+  if (profile.style==='flank' || profile.style==='ambush') {
+    const side=(enemy.id%2===0)?1:-1;
+    return {intent:'flank',targetId:p.id,moveX:Math.sign(dx)*Math.max(0,d-profile.range*0.7),moveY:side*32,telegraph:d<=profile.range,face:dx>=0?1:-1};
+  }
+  if (d<=profile.range) return {intent:'melee_telegraph',targetId:p.id,telegraph:true,windup:profile.windup,damageScale:profile.damage,face:dx>=0?1:-1};
+  return {intent:'approach',targetId:p.id,moveX:Math.sign(dx)*profile.speed,moveY:Math.sign(dy)*profile.speed*0.55,face:dx>=0?1:-1};
+}
+function resolveWarningChain(enemy, world, tick) {
+  const d=decideEnemy(enemy,world,tick);
+  if (!d.telegraph) return [];
+  const target=world.players.find(p=>p.id===d.targetId);
+  if (!target) return [];
+  const nearby=world.players.filter(p=>alive(p)&&Math.hypot(p.x-target.x,p.y-target.y)<=72).map(p=>p.id);
+  return [{tick,targetId:d.targetId,chainIndex:0,warning:d.intent},...nearby.filter(id=>id!==d.targetId).map((id,i)=>({tick,targetId:id,chainIndex:i+1,warning:'splash_warning'}))];
+}
+function shieldMitigation(enemy, incoming, attackerX) {
+  if (!finite(incoming)||incoming<0) return 0;
+  const facing=enemy.facing||1, frontal=(attackerX-enemy.x)*facing>=0;
+  return enemy.type==='shield'&&frontal&&!enemy.guardBroken?incoming*0.35:incoming;
+}
+function applyGuardBreak(enemy, ticks) {
+  if (!enemy || enemy.type!=='shield' || !Number.isInteger(ticks)||ticks<0) return false;
+  enemy.guardBroken=true; enemy.guardBrokenUntil=(enemy.tick||0)+ticks; return true;
+}
+function tickEnemy(enemy,tick) {
+  if (!enemy || !Number.isInteger(tick)||tick<0) return false;
+  enemy.tick=tick;
+  if (enemy.guardBroken && tick>=enemy.guardBrokenUntil) enemy.guardBroken=false;
+  return true;
+}
+
+function waveTuning(waveIndex, humanCount) {
+  if (!Number.isInteger(waveIndex)||waveIndex<0||waveIndex>3||!Number.isInteger(humanCount)||humanCount<1||humanCount>4) return null;
+  // Balance metadata only; original WAVES counts and base enemy stats remain untouched.
+  return {wave:waveIndex+1,partySize:humanCount,hpScale:1+(humanCount-1)*0.08+(waveIndex*0.035),damageScale:1+(humanCount-1)*0.045+(waveIndex*0.025),telegraphBonus:humanCount===1?4:0};
+}
+function skillReaction(enemy, event) {
+  if (!enemy || !event || typeof event.mode!=='string') return {accepted:false,reason:'invalid'};
+  if (event.mode==='break' && enemy.type==='shield') { enemy.guardBroken=true; enemy.guardBrokenUntil=(enemy.tick||0)+Math.max(1,Math.min(600,event.duration||180)); return {accepted:true,effect:'guard_break'}; }
+  if (event.mode==='interrupt' && ['telegraph','attack'].includes(enemy.state)) { enemy.state='hurt'; enemy.stateTimer=Math.max(1,Math.min(60,event.stagger||18)); return {accepted:true,effect:'interrupt'}; }
+  if (event.mode==='damage' && finite(event.damage) && event.damage>=0) { enemy.hp=Math.max(0,enemy.hp-event.damage); return {accepted:true,effect:'damage',hp:enemy.hp}; }
+  return {accepted:false,reason:'unsupported'};
+}
+return {PROFILES,BOSS_TREES,profileFor,selectTarget,chooseBossTree,bossPhase,decideEnemy,resolveWarningChain,shieldMitigation,applyGuardBreak,tickEnemy,waveTuning,skillReaction};
+
+})();
 
 // ==================== 遊戲邏輯更新 (僅 HOST 與 SOLO 執行) ====================
 function getKnightInput(p) {
@@ -1061,68 +1365,15 @@ function getKnightInput(p) {
 
 // AI 騎士行為樹 (斷線自動接管 / 單機補位)
 function computeBotAI(p) {
-  const inp = { l: 0, r: 0, u: 0, d: 0, atk: 0, jmp: 0, grd: 0 };
-  if (p.state === "dead") return inp;
-
-  // 1. 血量低於 45% 時優先去吃補血道具
-  if (p.hp < p.maxHp * 0.45 && world.items.length > 0) {
-    let bestItem = null;
-    let bestDist = 9999;
-    world.items.forEach(it => {
-      if (it.type === "coin") return;
-      const d = Math.hypot(it.x - p.x, it.y - p.y);
-      if (d < bestDist) { bestDist = d; bestItem = it; }
-    });
-    if (bestItem) {
-      if (bestItem.x < p.x - 16) inp.l = 1;
-      else if (bestItem.x > p.x + 16) inp.r = 1;
-      if (bestItem.y < p.y - 12) inp.u = 1;
-      else if (bestItem.y > p.y + 12) inp.d = 1;
-      if (bestItem.type === "big_chicken" && bestDist < 65 && world.tick % 20 === 0) inp.atk = 1;
-      return inp;
-    }
-  }
-
-  // 2. 尋找最近敵人
-  let target = null;
-  let minD = 9999;
-  world.enemies.forEach(e => {
-    if (e.hp <= 0) return;
-    const d = Math.hypot(e.x - p.x, e.y - p.y);
-    if (d < minD) { minD = d; target = e; }
+  const zero = { l:0,r:0,u:0,d:0,atk:0,jmp:0,grd:0,skillId:null,targetId:null,intent:'inactive' };
+  // Only the authoritative SOLO/HOST simulation may generate BOT decisions.
+  if ((role !== 'HOST' && role !== 'SOLO') || !p || p.mode !== 'BOT_AI') return zero;
+  const packet = AIController.hostDecision(true,p,world,{
+    tick: world.tick,
+    skillEngine,
+    skillDefs: SkillKit.defs
   });
-
-  if (target) {
-    const dx = target.x - p.x;
-    const dy = target.y - p.y;
-
-    // 敵人準備攻擊時，有機率觸發格擋 (Parry)
-    if (target.state === "telegraph" && Math.abs(dx) < 95 && Math.abs(dy) < 35 && Math.random() < 0.35) {
-      inp.grd = 1;
-      return inp;
-    }
-
-    if (Math.abs(dy) > 18) {
-      if (dy < 0) inp.u = 1; else inp.d = 1;
-    }
-    const desiredDist = p.range * 0.72;
-    if (Math.abs(dx) > desiredDist) {
-      if (dx < 0) inp.l = 1; else inp.r = 1;
-    } else if (Math.abs(dy) <= 28) {
-      if (p.aiCooldown <= 0) {
-        inp.atk = 1;
-        p.aiCooldown = 14 + Math.floor(Math.random() * 14);
-      }
-    }
-  } else {
-    // 沒有敵人時跟隨隊伍向右推進
-    const desiredX = world.camX + 260 + p.id * 45;
-    if (p.x < desiredX - 20) inp.r = 1;
-    else if (p.x > desiredX + 40) inp.l = 1;
-  }
-
-  if (p.aiCooldown > 0) p.aiCooldown--;
-  return inp;
+  return packet ? packet.input : zero;
 }
 
 function addFX(x, y, z, text, color, life = 38) {
@@ -1145,21 +1396,21 @@ function spawnWave(wave) {
         world.enemies.push({
           id: world.nextEntityId++, type: "soldier", name: "士兵",
           x: sx, y: sy, z: 0, vz: 0, facing: fromRight ? -1 : 1,
-          hp: 55, maxHp: 55, atk: 12, spd: 2.0,
+          hp: 55, maxHp: 55, atk: 12, spd: 2.0, aiProfileId: group.profile ?? (world.nextEntityId + 5) % 24,
           state: "walk", stateTimer: 0, attackCd: 50 + Math.random() * 40, hurtTimer: 0
         });
       } else if (group.type === "shield") {
         world.enemies.push({
           id: world.nextEntityId++, type: "shield", name: "盾兵",
           x: sx, y: sy, z: 0, vz: 0, facing: fromRight ? -1 : 1,
-          hp: 95, maxHp: 95, atk: 16, spd: 1.6,
+          hp: 95, maxHp: 95, atk: 16, spd: 1.6, aiProfileId: group.profile ?? (world.nextEntityId + 13) % 24,
           state: "walk", stateTimer: 0, attackCd: 65 + Math.random() * 40, hurtTimer: 0
         });
       } else if (group.type === "boss") {
         world.enemies.push({
           id: world.nextEntityId++, type: "boss", name: "黑騎士",
           x: world.camX + CANVAS_W + 60, y: 390, z: 0, vz: 0, facing: -1,
-          hp: 380, maxHp: 380, atk: 24, spd: 2.2,
+          hp: 380, maxHp: 380, atk: 24, spd: 2.2, bossTreeId: campaignStage&&role==="SOLO"?campaignStage.bossTree:7, aiProfileId: 23,
           state: "walk", stateTimer: 0, attackCd: 45, hurtTimer: 0
         });
       }
@@ -1246,7 +1497,8 @@ function stepSimulation() {
           const dy = Math.abs(e.y - p.y);
           if (dx >= -18 && dx <= reach && dy <= 38) {
             p.hitIds.push(e.id);
-            const finalDmg = Math.round(dmgBase * (0.92 + Math.random() * 0.16));
+            const baseDmg = skillEngine.outgoing(p,e,Math.round(dmgBase * (0.92 + Math.random() * 0.16)));
+            const finalDmg = Math.round(EnemyAI.shieldMitigation(e, baseDmg, p.x));
             e.hp -= finalDmg;
             e.hurtTimer = 14;
             e.state = "hurt";
@@ -1379,19 +1631,28 @@ function stepSimulation() {
       return;
     }
 
-    // 鎖定最近存活玩家
-    let target = null;
-    let bestD = 9999;
-    world.players.forEach(p => {
-      if (p.state === "dead") return;
-      const d = Math.hypot(p.x - e.x, p.y - e.y);
-      if (d < bestD) { bestD = d; target = p; }
-    });
+    // A7.1 deterministic behavior decision; no separate timer or RAF.
+    EnemyAI.tickEnemy(e, world.tick);
+    const aiDecision = EnemyAI.decideEnemy(e, world, world.tick);
+    if (aiDecision.intent === "invalid" || aiDecision.intent === "inactive" || aiDecision.intent === "hold") return;
+    let target = world.players.find(p => p.id === aiDecision.targetId && p.state !== "dead") || null;
     if (!target) return;
-
     const dx = target.x - e.x;
     const dy = target.y - e.y;
-    e.facing = dx >= 0 ? 1 : -1;
+    e.facing = aiDecision.face || (dx >= 0 ? 1 : -1);
+    e.aiIntent = aiDecision.intent;
+    e.aiPhase = aiDecision.phase || 1;
+    e.aiRage = !!aiDecision.rage;
+    e.aiRange = aiDecision.range || (e.type === "boss" ? 95 : 74);
+    e.aiDamageScale = aiDecision.damageScale || 1;
+    if (aiDecision.intent === "flank") {
+      const mx = Math.sign(dx) * Math.min(e.spd * 1.2, Math.abs(aiDecision.moveX || 0));
+      e.x += mx;
+      e.y = Math.max(GROUND_MIN_Y, Math.min(GROUND_MAX_Y, e.y + (aiDecision.moveY || 0) * 0.035));
+    }
+    if (aiDecision.intent === "coordinate") { e.aiCoordinated = true; for (const allyId of (aiDecision.allyIds || [])) { const ally = world.enemies.find(x => x.id === allyId); if (ally) { ally.aiAssistTargetId = target.id; ally.aiAssistUntil = world.tick + 18; } } }
+    if (aiDecision.intent === "shield_guard") e.aiGuarding = true;
+    else e.aiGuarding = false;
 
     if (e.state === "telegraph") {
       e.stateTimer--;
@@ -1403,7 +1664,7 @@ function stepSimulation() {
           if (p.state === "dead" || p.invuln > 0) return;
           const pdx = (p.x - e.x) * e.facing;
           const pdy = Math.abs(p.y - e.y);
-          if (pdx >= -12 && pdx <= (e.type === "boss" ? 95 : 74) && pdy <= 36 && p.z < 22) {
+          if (pdx >= -12 && pdx <= (e.aiRange || (e.type === "boss" ? 95 : 74)) && pdy <= 36 && p.z < 22) {
             if (p.state === "guard") {
               // 格擋反擊成功 (Parry!)
               emitSFX("parry");
@@ -1417,7 +1678,8 @@ function stepSimulation() {
             } else {
               const received=skillEngine.absorb(p.id,e.atk);
               skillJobs.delete(p.id);
-              p.hp = Math.max(0, p.hp - received);
+              skillEngine.cancel(p.id);
+              p.hp = Math.max(0, p.hp - Math.round(received * (e.aiAttackScale || 1)));
               p.invuln = 28;
               p.stateTimer = 10;
               p.state = "hurt";
@@ -1425,6 +1687,7 @@ function stepSimulation() {
               emitSFX("hit");
               if (p.hp <= 0) {
                 p.state = "dead";
+                skillJobs.delete(p.id); skillEngine.cancel(p.id);
                 addFX(p.x, p.y, 60, "陣亡", "#ff4757", 50);
               }
             }
@@ -1449,25 +1712,34 @@ function stepSimulation() {
     if (Math.abs(dy) > 16) e.y += (dy > 0 ? 1 : -1) * e.spd * 0.65;
     e.y = Math.max(GROUND_MIN_Y, Math.min(GROUND_MAX_Y, e.y));
 
-    if (Math.abs(dx) <= stopX + 12 && Math.abs(dy) <= 28 && e.attackCd <= 0) {
+    const decisionRange = Math.max(stopX + 12, e.aiRange || 0);
+    const rangedReady = aiDecision.intent === "ranged_telegraph" && Math.hypot(dx, dy) <= (aiDecision.range || 220);
+    const bossReady = e.type === "boss" && aiDecision.telegraph;
+    if (((Math.abs(dx) <= stopX + 12 && Math.abs(dy) <= 28) || (rangedReady && Math.abs(dy) <= 72) || (bossReady && Math.hypot(dx,dy) <= decisionRange)) && e.attackCd <= 0) {
       e.state = "telegraph";
-      e.stateTimer = e.type === "boss" ? 22 : 28; // 前搖時間給玩家格擋反應
+      e.stateTimer = Math.max(10, aiDecision.windup || (e.type === "boss" ? 22 : 28));
+      e.aiAttackIntent = aiDecision.intent;
+      e.aiAttackScale = aiDecision.damageScale || (e.type === "boss" ? (e.aiRage ? 1.25 : e.aiPhase >= 3 ? 1.16 : e.aiPhase === 2 ? 1.08 : 1) : 1);
+      // Warning chain is represented by lightweight FX on the existing world FX list.
+      const warnings = EnemyAI.resolveWarningChain(e, world, world.tick);
+      if (warnings.length > 1 && world.tick % 12 === 0) addFX(target.x, target.y, 70, "連鎖警告", "#ffb347", 18);
     }
   });
 
   // 關卡鎖定與捲動 (Lock & Scroll)
-  const curWave = WAVES[world.waveIdx];
+  const curWave = activeWaves()[world.waveIdx];
   if (curWave) {
     if (!curWave.spawned && world.camX >= curWave.lockX) {
       world.locked = true;
       spawnWave(curWave);
-      showBanner(world.waveIdx === WAVES.length - 1 ? "警告：黑騎士出現！" : `第 ${world.waveIdx + 1} 波敵軍來襲！`, 2500);
+      showBanner(world.waveIdx === activeWaves().length - 1 ? "警告：黑騎士出現！" : `第 ${world.waveIdx + 1} 波敵軍來襲！`, 2500);
     }
     if (curWave.spawned && world.enemies.length === 0) {
       curWave.cleared = true;
       world.locked = false;
       world.waveIdx++;
-      if (world.waveIdx >= WAVES.length) {
+      if (world.waveIdx >= activeWaves().length) {
+        campaignAuthorized=role==='SOLO'&&!!campaignStage;
         showEndScreen(true);
         if (role === "HOST") broadcast({ t: "end", win: true });
         return;
@@ -1502,6 +1774,7 @@ function applySnapshot(snap) {
 
 // ==================== 繪圖渲染 (2.5D Y-Sorting) ====================
 function drawBackground() {
+  if(campaignBackground())return;
   const cam = world.camX;
   // 天空漸層
   const sky = ctx.createLinearGradient(0, 0, 0, GROUND_MIN_Y);
@@ -1694,6 +1967,8 @@ function drawEnemy(e) {
   ctx.fillRect(-9, -62, 18, 18);
 
   if (e.state === "telegraph") {
+    // A7.1 boss phase/rage warning tint uses existing Canvas draw pass.
+    if (e.type === "boss" && e.aiRage) { ctx.fillStyle = "#ff6b35"; ctx.fillRect(-18, -84, 36, 5); }
     // 攻擊前搖閃爍警示 (提醒玩家格擋 Parry)
     ctx.fillStyle = "#ff4757";
     ctx.fillRect(-4, -80, 8, 8);
@@ -1797,6 +2072,7 @@ function renderCanvas() {
 
 function renderHUD() {
   if (!world.players.length) return;
+  const local=world.players[mySlot];if(local){for(const [i,d] of SkillKit.defs.filter(d=>d.role===local.id).entries()){const b=document.querySelectorAll('.t-btn[data-key="s'+(i+1)+'"]')[0];if(b){const label=d.name;if(b.textContent!==label)b.textContent=label;}}}
   hudBar.innerHTML = world.players.map(p => {
     const pct = Math.max(0, Math.min(100, (p.hp / p.maxHp) * 100));
     const isAI = p.mode !== "PLAYER";
@@ -1885,7 +2161,9 @@ function mainLoop(now) {
 }
 
 // 按鈕事件綁定
+document.getElementById("btnCampaign").onclick=()=>{openCampaign();document.getElementById("campaignMap").hidden=false};
 document.getElementById("btnSolo").onclick = () => {
+  campaignStage=null;
   cleanupPeer(); role = "SOLO";
   mySlot = 0;
   beginMatch();
@@ -1905,6 +2183,115 @@ document.getElementById("muteBtn").onclick = (e) => {
   SFX.muted = !SFX.muted;
   e.target.textContent = SFX.muted ? "音效: 關" : "音效: 開";
 };
+
+const STAGES=[{"id":1,"region":0,"name":"迷霧森林 1","theme":"forest","requires":null,"boss":null,"reward":100,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":0,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":1,"count":3},{"type":"shield","profile":9,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":2,"count":2},{"type":"shield","profile":10,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":3,"count":2}]}],"bossTree":7},{"id":2,"region":0,"name":"迷霧森林 2","theme":"forest","requires":1,"boss":null,"reward":110,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":1,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":2,"count":3},{"type":"shield","profile":10,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":3,"count":2},{"type":"shield","profile":11,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":4,"count":2}]}],"bossTree":7},{"id":3,"region":0,"name":"迷霧森林 3","theme":"forest","requires":2,"boss":null,"reward":120,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":2,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":3,"count":3},{"type":"shield","profile":11,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":4,"count":2},{"type":"shield","profile":12,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":5,"count":2}]}],"bossTree":7},{"id":4,"region":0,"name":"迷霧森林 4","theme":"forest","requires":3,"boss":null,"reward":130,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":3,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":4,"count":3},{"type":"shield","profile":12,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":5,"count":2},{"type":"shield","profile":13,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":6,"count":2}]}],"bossTree":7},{"id":5,"region":0,"name":"迷霧森林 5","theme":"forest","requires":4,"boss":0,"reward":140,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":4,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":5,"count":3},{"type":"shield","profile":13,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":6,"count":2},{"type":"shield","profile":14,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":7,"count":2}]}],"bossTree":0},{"id":6,"region":1,"name":"赤紅城堡 1","theme":"castle","requires":5,"boss":null,"reward":120,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":1,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":2,"count":3},{"type":"shield","profile":10,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":3,"count":2},{"type":"shield","profile":11,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":4,"count":2}]}],"bossTree":7},{"id":7,"region":1,"name":"赤紅城堡 2","theme":"castle","requires":6,"boss":null,"reward":130,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":2,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":3,"count":3},{"type":"shield","profile":11,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":4,"count":2},{"type":"shield","profile":12,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":5,"count":2}]}],"bossTree":7},{"id":8,"region":1,"name":"赤紅城堡 3","theme":"castle","requires":7,"boss":null,"reward":140,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":3,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":4,"count":3},{"type":"shield","profile":12,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":5,"count":2},{"type":"shield","profile":13,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":6,"count":2}]}],"bossTree":7},{"id":9,"region":1,"name":"赤紅城堡 4","theme":"castle","requires":8,"boss":null,"reward":150,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":4,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":5,"count":3},{"type":"shield","profile":13,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":6,"count":2},{"type":"shield","profile":14,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":7,"count":2}]}],"bossTree":7},{"id":10,"region":1,"name":"赤紅城堡 5","theme":"castle","requires":9,"boss":1,"reward":160,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":5,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":6,"count":3},{"type":"shield","profile":14,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":7,"count":2},{"type":"shield","profile":15,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":0,"count":2}]}],"bossTree":1},{"id":11,"region":2,"name":"灰燼沙漠 1","theme":"desert","requires":10,"boss":null,"reward":140,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":2,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":3,"count":3},{"type":"shield","profile":11,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":20,"count":2},{"type":"shield","profile":12,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":5,"count":2}]}],"bossTree":7},{"id":12,"region":2,"name":"灰燼沙漠 2","theme":"desert","requires":11,"boss":null,"reward":150,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":3,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":4,"count":3},{"type":"shield","profile":12,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":21,"count":2},{"type":"shield","profile":13,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":6,"count":2}]}],"bossTree":7},{"id":13,"region":2,"name":"灰燼沙漠 3","theme":"desert","requires":12,"boss":null,"reward":160,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":4,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":5,"count":3},{"type":"shield","profile":13,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":22,"count":2},{"type":"shield","profile":14,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":7,"count":2}]}],"bossTree":7},{"id":14,"region":2,"name":"灰燼沙漠 4","theme":"desert","requires":13,"boss":null,"reward":170,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":5,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":6,"count":3},{"type":"shield","profile":14,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":23,"count":2},{"type":"shield","profile":15,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":0,"count":2}]}],"bossTree":7},{"id":15,"region":2,"name":"灰燼沙漠 5","theme":"desert","requires":14,"boss":2,"reward":180,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":6,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":7,"count":3},{"type":"shield","profile":15,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":16,"count":2},{"type":"shield","profile":8,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":1,"count":2}]}],"bossTree":2},{"id":16,"region":3,"name":"冰霜雪原 1","theme":"snow","requires":15,"boss":null,"reward":160,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":3,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":4,"count":3},{"type":"shield","profile":12,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":21,"count":2},{"type":"shield","profile":13,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":6,"count":2}]}],"bossTree":7},{"id":17,"region":3,"name":"冰霜雪原 2","theme":"snow","requires":16,"boss":null,"reward":170,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":4,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":5,"count":3},{"type":"shield","profile":13,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":22,"count":2},{"type":"shield","profile":14,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":7,"count":2}]}],"bossTree":7},{"id":18,"region":3,"name":"冰霜雪原 3","theme":"snow","requires":17,"boss":null,"reward":180,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":5,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":6,"count":3},{"type":"shield","profile":14,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":23,"count":2},{"type":"shield","profile":15,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":0,"count":2}]}],"bossTree":7},{"id":19,"region":3,"name":"冰霜雪原 4","theme":"snow","requires":18,"boss":null,"reward":190,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":6,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":7,"count":3},{"type":"shield","profile":15,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":16,"count":2},{"type":"shield","profile":8,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":1,"count":2}]}],"bossTree":7},{"id":20,"region":3,"name":"冰霜雪原 5","theme":"snow","requires":19,"boss":3,"reward":200,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":7,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":0,"count":3},{"type":"shield","profile":8,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":17,"count":2},{"type":"shield","profile":9,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":2,"count":2}]}],"bossTree":3},{"id":21,"region":4,"name":"風暴森林 1","theme":"forest","requires":20,"boss":null,"reward":180,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":4,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":5,"count":3},{"type":"shield","profile":13,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":22,"count":2},{"type":"shield","profile":14,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":7,"count":2}]}],"bossTree":7},{"id":22,"region":4,"name":"風暴森林 2","theme":"forest","requires":21,"boss":null,"reward":190,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":5,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":6,"count":3},{"type":"shield","profile":14,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":23,"count":2},{"type":"shield","profile":15,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":0,"count":2}]}],"bossTree":7},{"id":23,"region":4,"name":"風暴森林 3","theme":"forest","requires":22,"boss":null,"reward":200,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":6,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":7,"count":3},{"type":"shield","profile":15,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":16,"count":2},{"type":"shield","profile":8,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":1,"count":2}]}],"bossTree":7},{"id":24,"region":4,"name":"風暴森林 4","theme":"forest","requires":23,"boss":null,"reward":210,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":7,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":0,"count":3},{"type":"shield","profile":8,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":17,"count":2},{"type":"shield","profile":9,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":2,"count":2}]}],"bossTree":7},{"id":25,"region":4,"name":"風暴森林 5","theme":"forest","requires":24,"boss":4,"reward":220,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":0,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":1,"count":3},{"type":"shield","profile":9,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":18,"count":2},{"type":"shield","profile":10,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":3,"count":2}]}],"bossTree":4},{"id":26,"region":5,"name":"暗影城堡 1","theme":"castle","requires":25,"boss":null,"reward":200,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":5,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":6,"count":3},{"type":"shield","profile":14,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":23,"count":2},{"type":"shield","profile":15,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":0,"count":2}]}],"bossTree":7},{"id":27,"region":5,"name":"暗影城堡 2","theme":"castle","requires":26,"boss":null,"reward":210,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":6,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":7,"count":3},{"type":"shield","profile":15,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":16,"count":2},{"type":"shield","profile":8,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":1,"count":2}]}],"bossTree":7},{"id":28,"region":5,"name":"暗影城堡 3","theme":"castle","requires":27,"boss":null,"reward":220,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":7,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":0,"count":3},{"type":"shield","profile":8,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":17,"count":2},{"type":"shield","profile":9,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":2,"count":2}]}],"bossTree":7},{"id":29,"region":5,"name":"暗影城堡 4","theme":"castle","requires":28,"boss":null,"reward":230,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":0,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":1,"count":3},{"type":"shield","profile":9,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":18,"count":2},{"type":"shield","profile":10,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":3,"count":2}]}],"bossTree":7},{"id":30,"region":5,"name":"暗影城堡 5","theme":"castle","requires":29,"boss":5,"reward":240,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":1,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":2,"count":3},{"type":"shield","profile":10,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":19,"count":2},{"type":"shield","profile":11,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":4,"count":2}]}],"bossTree":5},{"id":31,"region":6,"name":"皇家沙漠 1","theme":"desert","requires":30,"boss":null,"reward":220,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":6,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":7,"count":3},{"type":"shield","profile":15,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":16,"count":2},{"type":"shield","profile":8,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":1,"count":2}]}],"bossTree":7},{"id":32,"region":6,"name":"皇家沙漠 2","theme":"desert","requires":31,"boss":null,"reward":230,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":7,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":0,"count":3},{"type":"shield","profile":8,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":17,"count":2},{"type":"shield","profile":9,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":2,"count":2}]}],"bossTree":7},{"id":33,"region":6,"name":"皇家沙漠 3","theme":"desert","requires":32,"boss":null,"reward":240,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":0,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":1,"count":3},{"type":"shield","profile":9,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":18,"count":2},{"type":"shield","profile":10,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":3,"count":2}]}],"bossTree":7},{"id":34,"region":6,"name":"皇家沙漠 4","theme":"desert","requires":33,"boss":null,"reward":250,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":1,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":2,"count":3},{"type":"shield","profile":10,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":19,"count":2},{"type":"shield","profile":11,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":4,"count":2}]}],"bossTree":7},{"id":35,"region":6,"name":"皇家沙漠 5","theme":"desert","requires":34,"boss":6,"reward":260,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":2,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":3,"count":3},{"type":"shield","profile":11,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":20,"count":2},{"type":"shield","profile":12,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":5,"count":2}]}],"bossTree":6},{"id":36,"region":7,"name":"黑騎士雪堡 1","theme":"snow","requires":35,"boss":null,"reward":240,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":7,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":0,"count":3},{"type":"shield","profile":8,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":17,"count":2},{"type":"shield","profile":9,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":2,"count":2}]}],"bossTree":7},{"id":37,"region":7,"name":"黑騎士雪堡 2","theme":"snow","requires":36,"boss":null,"reward":250,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":0,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":1,"count":3},{"type":"shield","profile":9,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":18,"count":2},{"type":"shield","profile":10,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":3,"count":2}]}],"bossTree":7},{"id":38,"region":7,"name":"黑騎士雪堡 3","theme":"snow","requires":37,"boss":null,"reward":260,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":1,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":2,"count":3},{"type":"shield","profile":10,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":19,"count":2},{"type":"shield","profile":11,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":4,"count":2}]}],"bossTree":7},{"id":39,"region":7,"name":"黑騎士雪堡 4","theme":"snow","requires":38,"boss":null,"reward":270,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":2,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":3,"count":3},{"type":"shield","profile":11,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":20,"count":2},{"type":"shield","profile":12,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":5,"count":2}]}],"bossTree":7},{"id":40,"region":7,"name":"黑騎士雪堡 5","theme":"snow","requires":39,"boss":7,"reward":280,"waves":[{"lockX":280,"enemies":[{"type":"soldier","profile":3,"count":3}]},{"lockX":860,"enemies":[{"type":"soldier","profile":4,"count":3},{"type":"shield","profile":12,"count":1}]},{"lockX":1480,"enemies":[{"type":"soldier","profile":21,"count":2},{"type":"shield","profile":13,"count":2}]},{"lockX":2100,"enemies":[{"type":"boss","profile":null,"count":1},{"type":"soldier","profile":6,"count":2}]}],"bossTree":7}];
+const ART={"forest":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\"><rect width=\"960\" height=\"540\" fill=\"#789b86\"/><circle cx=\"760\" cy=\"90\" r=\"42\" fill=\"#f5e7bf\"/><path d=\"M0 340l40 -190 40 190z\" fill=\"#294f3d\"/><rect x=\"36\" y=\"270\" width=\"8\" height=\"100\" fill=\"#172f28\"/><path d=\"M80 370l40 -190 40 190z\" fill=\"#294f3d\"/><rect x=\"116\" y=\"300\" width=\"8\" height=\"100\" fill=\"#172f28\"/><path d=\"M160 400l40 -190 40 190z\" fill=\"#294f3d\"/><rect x=\"196\" y=\"330\" width=\"8\" height=\"100\" fill=\"#172f28\"/><path d=\"M240 430l40 -190 40 190z\" fill=\"#294f3d\"/><rect x=\"276\" y=\"360\" width=\"8\" height=\"100\" fill=\"#172f28\"/><path d=\"M320 365l40 -190 40 190z\" fill=\"#294f3d\"/><rect x=\"356\" y=\"295\" width=\"8\" height=\"100\" fill=\"#172f28\"/><path d=\"M400 395l40 -190 40 190z\" fill=\"#294f3d\"/><rect x=\"436\" y=\"325\" width=\"8\" height=\"100\" fill=\"#172f28\"/><path d=\"M480 425l40 -190 40 190z\" fill=\"#294f3d\"/><rect x=\"516\" y=\"355\" width=\"8\" height=\"100\" fill=\"#172f28\"/><path d=\"M560 360l40 -190 40 190z\" fill=\"#294f3d\"/><rect x=\"596\" y=\"290\" width=\"8\" height=\"100\" fill=\"#172f28\"/><path d=\"M640 390l40 -190 40 190z\" fill=\"#294f3d\"/><rect x=\"676\" y=\"320\" width=\"8\" height=\"100\" fill=\"#172f28\"/><path d=\"M720 420l40 -190 40 190z\" fill=\"#294f3d\"/><rect x=\"756\" y=\"350\" width=\"8\" height=\"100\" fill=\"#172f28\"/><path d=\"M800 355l40 -190 40 190z\" fill=\"#294f3d\"/><rect x=\"836\" y=\"285\" width=\"8\" height=\"100\" fill=\"#172f28\"/><path d=\"M880 385l40 -190 40 190z\" fill=\"#294f3d\"/><rect x=\"916\" y=\"315\" width=\"8\" height=\"100\" fill=\"#172f28\"/><path d=\"M0 340Q240 290 480 350T960 340V540H0Z\" fill=\"#172f28\"/><path d=\"M0 470L960 410V540H0Z\" fill=\"#ad9474\"/></svg>","castle":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\"><rect width=\"960\" height=\"540\" fill=\"#a7a1a0\"/><circle cx=\"760\" cy=\"90\" r=\"42\" fill=\"#f5e7bf\"/><path d=\"M0 350V150h20v-20h20v20h20v-20h20v220z\" fill=\"#655b64\"/><path d=\"M80 350V180h20v-20h20v20h20v-20h20v220z\" fill=\"#655b64\"/><path d=\"M160 350V210h20v-20h20v20h20v-20h20v220z\" fill=\"#655b64\"/><path d=\"M240 350V240h20v-20h20v20h20v-20h20v220z\" fill=\"#655b64\"/><path d=\"M320 350V175h20v-20h20v20h20v-20h20v220z\" fill=\"#655b64\"/><path d=\"M400 350V205h20v-20h20v20h20v-20h20v220z\" fill=\"#655b64\"/><path d=\"M480 350V235h20v-20h20v20h20v-20h20v220z\" fill=\"#655b64\"/><path d=\"M560 350V170h20v-20h20v20h20v-20h20v220z\" fill=\"#655b64\"/><path d=\"M640 350V200h20v-20h20v20h20v-20h20v220z\" fill=\"#655b64\"/><path d=\"M720 350V230h20v-20h20v20h20v-20h20v220z\" fill=\"#655b64\"/><path d=\"M800 350V165h20v-20h20v20h20v-20h20v220z\" fill=\"#655b64\"/><path d=\"M880 350V195h20v-20h20v20h20v-20h20v220z\" fill=\"#655b64\"/><path d=\"M0 340Q240 290 480 350T960 340V540H0Z\" fill=\"#34313d\"/><path d=\"M0 470L960 410V540H0Z\" fill=\"#ad9474\"/></svg>","desert":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\"><rect width=\"960\" height=\"540\" fill=\"#eac28a\"/><circle cx=\"760\" cy=\"90\" r=\"42\" fill=\"#f5e7bf\"/><path d=\"M-80 350L40 150 160 350Z\" fill=\"#b77b43\"/><path d=\"M0 350L120 180 240 350Z\" fill=\"#b77b43\"/><path d=\"M80 350L200 210 320 350Z\" fill=\"#b77b43\"/><path d=\"M160 350L280 240 400 350Z\" fill=\"#b77b43\"/><path d=\"M240 350L360 175 480 350Z\" fill=\"#b77b43\"/><path d=\"M320 350L440 205 560 350Z\" fill=\"#b77b43\"/><path d=\"M400 350L520 235 640 350Z\" fill=\"#b77b43\"/><path d=\"M480 350L600 170 720 350Z\" fill=\"#b77b43\"/><path d=\"M560 350L680 200 800 350Z\" fill=\"#b77b43\"/><path d=\"M640 350L760 230 880 350Z\" fill=\"#b77b43\"/><path d=\"M720 350L840 165 960 350Z\" fill=\"#b77b43\"/><path d=\"M800 350L920 195 1040 350Z\" fill=\"#b77b43\"/><path d=\"M0 340Q240 290 480 350T960 340V540H0Z\" fill=\"#754b32\"/><path d=\"M0 470L960 410V540H0Z\" fill=\"#ad9474\"/></svg>","snow":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\"><rect width=\"960\" height=\"540\" fill=\"#bcdbea\"/><circle cx=\"760\" cy=\"90\" r=\"42\" fill=\"#f5e7bf\"/><path d=\"M-80 350L40 150 160 350Z\" fill=\"#7399b2\"/><path d=\"M0 350L120 180 240 350Z\" fill=\"#7399b2\"/><path d=\"M80 350L200 210 320 350Z\" fill=\"#7399b2\"/><path d=\"M160 350L280 240 400 350Z\" fill=\"#7399b2\"/><path d=\"M240 350L360 175 480 350Z\" fill=\"#7399b2\"/><path d=\"M320 350L440 205 560 350Z\" fill=\"#7399b2\"/><path d=\"M400 350L520 235 640 350Z\" fill=\"#7399b2\"/><path d=\"M480 350L600 170 720 350Z\" fill=\"#7399b2\"/><path d=\"M560 350L680 200 800 350Z\" fill=\"#7399b2\"/><path d=\"M640 350L760 230 880 350Z\" fill=\"#7399b2\"/><path d=\"M720 350L840 165 960 350Z\" fill=\"#7399b2\"/><path d=\"M800 350L920 195 1040 350Z\" fill=\"#7399b2\"/><path d=\"M0 340Q240 290 480 350T960 340V540H0Z\" fill=\"#39576f\"/><path d=\"M0 470L960 410V540H0Z\" fill=\"#ad9474\"/></svg>"};
+
+const Campaign=(()=>{
+const stages=STAGES;
+function load(raw){let s;try{s=JSON.parse(raw)}catch{};const stars={};if(s&&s.version===1&&s.stars&&typeof s.stars==='object'){for(let i=1;i<=40;i++){let v=s.stars[i];if(!Number.isInteger(v)||v<1||v>3)break;stars[i]=v;}}return {version:1,stars,coins:Object.keys(stars).reduce((n,id)=>n+stages[Number(id)-1].reward,0)};}
+function unlocked(s,id){return Number.isInteger(id)&&id>=1&&id<=40&&(id===1||!!s.stars[id-1]);}
+function complete(s,id,result){if(!unlocked(s,id)||!result||result.victory!==true||!Number.isInteger(result.ticks)||result.ticks<1||!Number.isInteger(result.survivors)||result.survivors<1||result.survivors>4)return null;const stars=result.survivors===4&&result.ticks<=2400?3:result.survivors>=2?2:1;const first=!s.stars[id];return {save:load(JSON.stringify({version:1,stars:{...s.stars,[id]:Math.max(stars,s.stars[id]||0)}})),reward:first?stages[id-1].reward:0,stars};}
+return {stages,load,unlocked,complete};})();
+if(typeof module!=='undefined')module.exports=Campaign;
+
+// Campaign is SOLO only; legacy network protocol is untouched.
+let campaignStage=null, campaignDone=false, campaignWaves=null;
+const campaignKey='KOTR_campaign_v1';
+function readCampaign(){try{const s=equipmentStore().read();return {version:1,stars:s.stars,coins:s.earned-s.spent}}catch{return {version:1,stars:{},coins:0,blocked:true}}}
+function activeWaves(){return campaignStage&&role==='SOLO'?campaignWaves:WAVES}
+function selectCampaign(id){if(saveBusy||gameState!=='LOBBY'||readCampaign().blocked||!Campaign.unlocked(readCampaign(),id))return false;cleanupPeer();role='SOLO';mySlot=0;campaignStage=Campaign.stages[id-1];beginMatch();return true}
+async function settleCampaign(win){if(!win||!campaignAuthorized||world.waveIdx!==4||world.enemies.length!==0||role!=='SOLO'||!campaignStage||campaignDone||saveBusy)return null;const id=campaignStage.id,ticks=world.tick,survivors=world.players.filter(p=>p.hp>0).length;campaignAuthorized=false;saveBusy=true;try{const s=await refreshSave(),r=Campaign.complete(s,id,{victory:true,ticks,survivors});if(!r)return null;const t=await safety().locked.transact(s.rev,{type:'clear',stage:id,stars:r.stars});if(!t.ok)return null;saveCache=t.save;campaignDone=true;return {...r,save:{...t.save,coins:t.balance}}}catch{return null}finally{saveBusy=false}}
+const Equipment=(()=>{
+'use strict';
+const slots=['weapon','helmet','armor','bracer','boots','accessory'];
+const roles=['Arthur','Lancelot','Percival','Gawain'];
+const rarity=['common','uncommon','rare','epic','legendary'];
+const items=Array.from({length:48},(_,i)=>{const slot=i%6,group=Math.floor(i/6),role=group<4?group:null;return Object.freeze({id:i+1,slot:slots[slot],role,rarity:group<4?1:group===4?0:group===5?2:group===6?3:4,name:(role===null?'Shared '+(group-3):roles[role])+' '+slots[slot],power:2+group+slot,boss:i>=40?i-40:null});});
+// Eight boss rewards include two epic and six legendary items.
+const icon=id=>{const a=items[id-1];if(!a)return null;const shapes=['M8 24L24 8 27 11 11 27Z','M6 22V13Q16 1 26 13V22H20V15H12V22Z','M5 8L12 5 16 10 20 5 27 8 24 27H8Z','M9 5H23L25 27H7Z','M9 5H21V20L27 24V28H6V20Z','M16 4L27 16 16 28 5 16Z'];return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="#182238"/><path d="${shapes[slots.indexOf(a.slot)]}" fill="${['#aaa','#72bc83','#6faaff','#ba86ef','#efc46a'][a.rarity]}" stroke="#fff"/></svg>`};
+const integer=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+function initial(){return {version:1,rev:0,earned:0,spent:0,stars:{},owned:{},equipped:[{},{},{},{}],levels:[1,1,1,1],last:null};}
+const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+function valid(s,rewards){if(!s||!plain(s)||!plain(s.stars)||!plain(s.owned)||s.last!==null||Object.keys(s).sort().join(',')!=='earned,equipped,last,levels,owned,rev,spent,stars,version'||s.version!==1||!integer(s.rev,0,Number.MAX_SAFE_INTEGER-1)||!integer(s.earned,0,1000000)||!integer(s.spent,0,s.earned)||!s.stars||!s.owned||!Array.isArray(s.equipped)||s.equipped.length!==4||!Array.isArray(s.levels)||s.levels.length!==4||!s.levels.every(x=>integer(x,1,16)))return false;let earned=0,gap=false;for(let i=1;i<=40;i++){if(!Object.hasOwn(s.stars,i)){gap=true;continue}if(gap||!integer(s.stars[i],1,3))return false;earned+=rewards[i-1];}if(earned!==s.earned||Object.keys(s.stars).some(k=>String(+k)!==k||!integer(+k,1,40)))return false;for(const [k,v] of Object.entries(s.owned)){if(String(+k)!==k||!integer(+k,1,48)||!integer(v,0,5))return false;}const expected=initial();for(const k of Object.keys(s.stars))grant(expected,+k);if(Object.keys(expected.owned).sort().join()!==Object.keys(s.owned).sort().join())return false;let spent=0;for(const [id,l] of Object.entries(s.owned))spent+=20*(items[id-1].rarity+1)*l*(l+1)/2;for(const l of s.levels)spent+=30*l*(l-1)/2;if(spent!==s.spent)return false;const used=new Set();for(let r=0;r<4;r++){const e=s.equipped[r];if(!e||typeof e!=='object'||Array.isArray(e))return false;for(const [slot,id] of Object.entries(e)){const a=items[id-1];if(!integer(id,1,48)||!a||a.slot!==slot||!Object.hasOwn(s.owned,id)||a.role!==null&&a.role!==r||used.has(id))return false;used.add(id);}}return true;}
+function migrate(stars,rewards){const s=initial();for(let i=1;i<=40;i++){if(!integer(stars?.[i],1,3))break;s.stars[i]=stars[i];s.earned+=rewards[i-1];grant(s,i);}return s;}
+function grant(s,stage){const id=stage%5===0?41+stage/5-1:1+(stage-1)%40;if(!Object.hasOwn(s.owned,id))s.owned[id]=0;if(stage%5===0){if(!Object.hasOwn(s.owned,stage))s.owned[stage]=0;}return id;}
+function create(storage,key,rewards,legacy=()=>({})){if(!Array.isArray(rewards)||rewards.length!==40||!rewards.every(x=>integer(x,0,10000)))throw Error('rewards');rewards=[...rewards];function checked(raw){const s=JSON.parse(raw);if(!valid(s,rewards))throw Error('invalid save');return s;}function read(){const raw=storage.getItem(key);const pending=storage.getItem(key+'.pending');if(pending!==null){const j=JSON.parse(pending);if(!j||Object.keys(j).sort().join()!=='after,before'||typeof j.after!=='string'||!(j.before===null||typeof j.before==='string'))throw Error('invalid journal');const next=JSON.parse(j.after);if(!valid(next,rewards))throw Error('invalid journal');if(raw===j.after)return next;if(raw===j.before)return raw===null?migrate(legacy(),rewards):checked(raw);return j.before===null?migrate(legacy(),rewards):checked(j.before);}return raw===null?migrate(legacy(),rewards):checked(raw);}
+function transact(expected,op){try{const s=read();if(!op||!integer(expected,0,Number.MAX_SAFE_INTEGER-1)||s.rev!==expected)return {ok:false,reason:'stale'};const r=op.role,id=op.id,a=items[id-1];let cost=0;switch(op.type){case 'clear':{const n=op.stage;if(!integer(n,1,40)||!integer(op.stars,1,3)||n>1&&!s.stars[n-1])return {ok:false,reason:'stage'};if(!s.stars[n]){s.earned+=rewards[n-1];grant(s,n);}s.stars[n]=Math.max(s.stars[n]||0,op.stars);break;}case 'equip':if(!integer(r,0,3)||!integer(id,1,48)||!Object.hasOwn(s.owned,id)||a.role!==null&&a.role!==r||s.equipped.some((e,j)=>j!==r&&Object.values(e).includes(id)))return {ok:false,reason:'equip'};s.equipped[r][a.slot]=id;break;case 'unequip':if(!integer(r,0,3)||!slots.includes(op.slot)||!Object.hasOwn(s.equipped[r],op.slot))return {ok:false,reason:'slot'};delete s.equipped[r][op.slot];break;case 'upgrade':if(!integer(id,1,48)||!Object.hasOwn(s.owned,id)||s.owned[id]>=5)return {ok:false,reason:'upgrade'};cost=20*(a.rarity+1)*(s.owned[id]+1);s.owned[id]++;break;case 'level':if(!integer(r,0,3)||s.levels[r]>=16)return {ok:false,reason:'level'};cost=30*s.levels[r];s.levels[r]++;break;default:return {ok:false,reason:'operation'};}if(cost>s.earned-s.spent)return {ok:false,reason:'funds'};s.spent+=cost;s.rev++;if(!valid(s,rewards))throw Error('invalid candidate');const before=JSON.stringify(read()),raw=storage.getItem(key),after=JSON.stringify(s);const base=raw===null&&storage.getItem(key+'.pending')===null?null:before;storage.setItem(key+'.pending',JSON.stringify({before:base,after}));if(storage.getItem(key+'.pending')!==JSON.stringify({before:base,after}))throw Error('journal write');try{storage.setItem(key,after)}catch(e){if(storage.getItem(key)!==after)throw e;}if(storage.getItem(key)!==after)throw Error('partial write');return {ok:true,save:s,balance:s.earned-s.spent};}catch(e){return {ok:false,reason:'storage',message:String(e.message)};}}
+return {read,transact};}
+function bonuses(s,r){if(!integer(r,0,3))return null;return {hp:(s.levels[r]-1)*2,attack:Object.values(s.equipped[r]).reduce((n,id)=>n+items[id-1].power+s.owned[id],0)};}
+return {slots,roles,rarity,items,icon,initial,valid,migrate,create,bonuses};
+
+})();
+let campaignAuthorized=false,equipmentRole=0;
+'use strict';
+// A10-A1: factory accepts the unchanged Equipment engine and stage rewards.
+function createValidation(E,rewards){
+ if(!Array.isArray(rewards)||rewards.length!==40||!rewards.every(n=>Number.isSafeInteger(n)&&n>=0&&n<=10000))throw Error('rewards');
+ rewards=Object.freeze([...rewards]);
+ const obj=x=>x!==null&&typeof x==='object'&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
+ const keys=(x,k)=>obj(x)&&Object.keys(x).sort().join(',')===k;
+ const int=(n,a,b)=>Number.isSafeInteger(n)&&n>=a&&n<=b;
+ function safe(x,d=0){if(d>8)throw Error('depth');if(x===null||typeof x!=='object')return;if(!Array.isArray(x)&&!obj(x))throw Error('object');for(const k of Reflect.ownKeys(x)){if(typeof k!=='string'||['__proto__','constructor','prototype'].includes(k))throw Error('key');const p=Object.getOwnPropertyDescriptor(x,k);if(!('value'in p))throw Error('accessor');safe(p.value,d+1);}}
+ function parse(raw){if(typeof raw!=='string'||raw.length>1048576)throw Error('size');const x=strictJSON(raw);safe(x);return x;}
+ function stars(x){if(!obj(x))throw Error('stars');let n=0;for(const k of Object.keys(x)){if(k!==String(++n)||n>40||!int(x[k],1,3))throw Error('stars');}return n;}
+ function validate(s){try{safe(s);if(!keys(s,'earned,equipped,last,levels,owned,rev,spent,stars,version')||!obj(s.owned)||!Array.isArray(s.equipped)||!Array.isArray(s.levels)||s.equipped.length!==4||s.levels.length!==4||Object.keys(s.equipped).join()!=='0,1,2,3'||Object.keys(s.levels).join()!=='0,1,2,3'||!s.equipped.every(obj))return false;const n=stars(s.stars);const expected=E.migrate(s.stars,rewards);if(Object.keys(s.owned).sort().join()!==Object.keys(expected.owned).sort().join())return false;let spent=0;for(const [id,l] of Object.entries(s.owned)){if(!int(l,0,5))return false;spent+=10*(E.items[id-1].rarity+1)*l*(l+1);}for(const l of s.levels){if(!int(l,1,16))return false;spent+=15*l*(l-1);}return s.earned===rewards.slice(0,n).reduce((a,b)=>a+b,0)&&s.spent===spent&&E.valid(s,rewards);}catch{return false;}}
+ function migrate(raw){if(raw===null)return E.initial();const x=parse(raw);if(validate(x))return x;if(!keys(x,'stars,version')&&!keys(x,'coins,stars,version'))throw Error('schema');if(x.version!==1)throw Error('version');stars(x.stars);const s=E.migrate(x.stars,rewards);if(Object.hasOwn(x,'coins')&&x.coins!==s.earned)throw Error('coins');if(!validate(s))throw Error('migration');return s;}
+ function transition(a,b){return validate(a)&&validate(b)&&b.rev===a.rev+1&&b.earned>=a.earned&&b.spent>=a.spent&&Object.keys(a.stars).every(k=>b.stars[k]>=a.stars[k])&&Object.keys(a.owned).every(k=>b.owned[k]>=a.owned[k])&&a.levels.every((l,i)=>b.levels[i]>=l);}
+ return {validate,migrate,transition};
+}
+'use strict';
+// Single writer only. Journal pair is a redo intent; recovery is idempotent.
+function createStorage(S,V,key='KOTR_equipment_v1'){
+ const copies=[key,key+'.backup1',key+'.backup2'], journals=[key+'.journal',key+'.journal2'];
+ const enc=JSON.stringify, read=k=>S.getItem(k);
+ function put(k,v){S.setItem(k,v);if(read(k)!==v)throw Error('write verification');}
+ function del(k){S.removeItem(k);if(read(k)!==null)throw Error('remove verification');}
+ function state(r){try{if(r===null)return null;const s=strictJSON(r);return V.validate(s)?s:null;}catch{return null;}}
+ function journal(r){try{const j=strictJSON(r);return j&&Object.keys(j).sort().join()==='after,before'&&V.transition(j.before,j.after)?j:null;}catch{return null;}}
+ function sync(s){const r=enc(s);for(const k of copies)if(read(k)!==r)put(k,r);}
+ function recover(){
+  const raw=copies.map(read), jr=journals.map(read), ss=raw.map(state).filter(Boolean), jj=jr.map(journal).filter(Boolean);
+  if(jj.length===2&&enc(jj[0])!==enc(jj[1]))throw Error('journal conflict');
+  if(jj.length){const j=jj[0], a=enc(j.before),b=enc(j.after);if(ss.some(s=>![a,b].includes(enc(s))))throw Error('state conflict');sync(j.after);for(const k of journals)if(read(k)!==null)del(k);return j.after;}
+  if(jr.some(r=>r!==null))throw Error('invalid journal');
+  if(ss.length){const r=enc(ss[0]);if(ss.some(s=>enc(s)!==r))throw Error('copy conflict');sync(ss[0]);return ss[0];}
+  if(raw.some(r=>r!==null))throw Error('all copies invalid');
+  const legacy=read('KOTR_campaign_v1');const s=V.migrate(legacy);if(!V.validate(s))throw Error('migration');sync(s);return s;
+ }
+ function commit(before,after){const current=recover();if(enc(current)!==enc(before)||!V.transition(before,after))throw Error('stale or invalid transition');const r=enc({before,after});for(const k of journals)put(k,r);sync(after);for(const k of journals)del(k);return after;}
+ return {recover,commit,copies,journals};
+}
+'use strict';
+function createLocked(S,V,E,R,storage,locks,key='KOTR_equipment_v1'){
+ const pending=key+'.pending', enc=JSON.stringify;
+ function put(k,r){S.setItem(k,r);if(S.getItem(k)!==r)throw Error('write verification');}
+ function migrate(){const raw=S.getItem(pending);if(raw===null)return;
+ const j=strictJSON(raw);if(!j||Object.keys(j).sort().join()!=='after,before'||typeof j.after!=='string'||!(j.before===null||typeof j.before==='string'))throw Error('legacy journal');
+ const a=j.before===null?V.migrate(S.getItem('KOTR_campaign_v1')):V.migrate(j.before),b=V.migrate(j.after);
+ if(!V.transition(a,b))throw Error('legacy transition');
+ const main=S.getItem(key),chosen=main===j.after?b:a,r=enc(chosen);
+ if(storage.journals.some(k=>S.getItem(k)!==null)||storage.copies.some(k=>{const x=S.getItem(k);return x!==null&&x!==r&&k!==key&&(()=>{try{return V.validate(strictJSON(x))}catch{return false}})();}))throw Error('legacy conflict');
+ if(main!==null&&main!==j.before&&main!==j.after){try{if(V.validate(strictJSON(main)))throw Error('legacy conflict');}catch(e){if(e.message==='legacy conflict')throw e;}}
+ for(const k of storage.copies)if(S.getItem(k)!==r)put(k,r);S.removeItem(pending);if(S.getItem(pending)!==null)throw Error('legacy removal');}
+ function run(fn){if(!locks||typeof locks.request!=='function')return Promise.reject(Error('locks unavailable'));return locks.request(key,{mode:'exclusive'},()=>{migrate();return fn();});}
+ return {read:()=>run(()=>storage.recover()),transact:(rev,op)=>run(()=>{const a=storage.recover();if(a.rev!==rev)return {ok:false,reason:'stale'};const m=new Map([[key,enc(a)]]),tmp={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};const result=E.create(tmp,key,R).transact(rev,op);if(!result.ok)return result;return {...result,save:storage.commit(a,result.save)};})};
+}
+'use strict';
+function strictJSON(s){if(typeof s!=='string'||new TextEncoder().encode(s).length>1048576)throw Error('size');let i=0;const ws=()=>{while(/[\x20\t\r\n]/.test(s[i]||'!'))i++};function str(){const a=i++;while(i<s.length){if(s[i++]==='"')return JSON.parse(s.slice(a,i));if(s[i-1]==='\\')i++;}throw Error('string');}function val(d){if(d>12)throw Error('depth');ws();const c=s[i];if(c==='"'){str();return}if(c==='{'||c==='['){i++;ws();const end=c==='{'?'}':']',seen=new Set();if(s[i]===end){i++;return}for(;;){ws();if(c==='{'){if(s[i]!=='"')throw Error('key');const k=str();if(seen.has(k)||['__proto__','constructor','prototype'].includes(k))throw Error('key');seen.add(k);ws();if(s[i++]!==':')throw Error('colon');}val(d+1);ws();if(s[i]===end){i++;return}if(s[i++]!==',')throw Error('separator');}}const m=/^(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/.exec(s.slice(i));if(!m)throw Error('value');i+=m[0].length;}val(0);ws();if(i!==s.length)throw Error('trailing');return JSON.parse(s);}
+function createTransfer(S,V,C,L,crypto,key='KOTR_equipment_v1'){const enc=JSON.stringify,hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');const run=f=>{if(!L||typeof L.request!=='function')throw Error('locks unavailable');return L.request(key,{mode:'exclusive'},()=>{if(S.getItem(key+'.pending')!==null)throw Error('legacy pending');return f()})};return {export:()=>run(async()=>{const data=enc(C.recover());return enc({data,sha256:await hash(data)})}),import:(raw,rev)=>run(async()=>{let x=strictJSON(raw);if(Object.keys(x).sort().join()==='data,sha256'){if(typeof x.data!=='string'||await hash(x.data)!==x.sha256)throw Error('checksum');raw=x.data;strictJSON(raw)}const b=V.migrate(raw),a=C.recover();if(a.rev!==rev)throw Error('stale');b.rev=a.rev+1;if(!V.transition(a,b))throw Error('regression');return C.commit(a,b)})};}
+let saveCache=null,saveBusy=false;
+function safety(){const R=Campaign.stages.map(s=>s.reward),V=createValidation(Equipment,R),C=createStorage(localStorage,V),L=navigator.locks;return {locked:createLocked(localStorage,V,Equipment,R,C,L),transfer:createTransfer(localStorage,V,C,L,globalThis.crypto)}}
+function equipmentStore(){return {read(){if(!saveCache)throw Error('save unavailable');return saveCache}}}
+async function refreshSave(){saveCache=await safety().locked.read();return saveCache}
+async function equipmentAction(op,rev){if(gameState!=='LOBBY'||saveBusy||op.type==='clear')return {ok:false,reason:'state'};saveBusy=true;try{const r=await safety().locked.transact(rev,op);await refreshSave();return r}catch(e){saveCache=null;return {ok:false,reason:String(e)}}finally{saveBusy=false}}
+async function openCampaign(){if(saveBusy||gameState!=='LOBBY')return;saveBusy=true;try{await refreshSave()}catch{saveCache=null}finally{saveBusy=false}if(gameState==='LOBBY')renderCampaign()}
+function saveCenter(){const p=document.getElementById('campaignMap');p.innerHTML='';const status=document.createElement('p');p.appendChild(status);status.textContent='存檔安全中心：'+(saveCache?'序號 '+saveCache.rev:'未就緒或損壞');const box=document.createElement('textarea');p.appendChild(box);function button(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=async()=>{if(saveBusy||gameState!=='LOBBY')return;saveBusy=true;try{await f();status.textContent='完成'}catch(e){status.textContent='拒絕：'+e.message}finally{saveBusy=false}};p.appendChild(b)}button('健康診斷',async()=>{await refreshSave();box.value='三層存檔已核對，序號 '+saveCache.rev});button('匯出存檔',async()=>{box.value=await safety().transfer.export()});button('匯入存檔',async()=>{if(!saveCache)throw Error('請先診斷');await safety().transfer.import(box.value,saveCache.rev);await refreshSave()});button('返回地圖',async()=>{await refreshSave();renderCampaign()})}
+function renderEquipment(message=''){const panel=document.getElementById('campaignMap');panel.innerHTML='';function text(t){const e=document.createElement('p');e.textContent=t;panel.appendChild(e)}function button(t,fn,disabled=false){const e=document.createElement('button');e.textContent=t;e.onclick=fn;e.disabled=disabled;panel.appendChild(e)}button('返回世界地圖',renderCampaign);let s;try{s=equipmentStore().read()}catch{text('存檔異常，禁止覆蓋');return}const act=async op=>{const r=await equipmentAction(op,s.rev);renderEquipment(r.ok?'完成':'操作失敗：'+r.reason)};text('貨幣 '+(s.earned-s.spent)+' '+message);Equipment.roles.forEach((n,r)=>button(n,()=>{equipmentRole=r;renderEquipment()}));const r=equipmentRole;text('永久等級 '+s.levels[r]);button('升級 '+30*s.levels[r],()=>act({type:'level',role:r}),s.levels[r]>=16);for(const slot of Equipment.slots){text(slot+'：'+(s.equipped[r][slot]||'未裝備'));if(s.equipped[r][slot])button('卸下',()=>act({type:'unequip',role:r,slot}))}for(const a of Equipment.items){const owned=Object.hasOwn(s.owned,a.id),e=document.createElement('div');e.innerHTML=Equipment.icon(a.id);const label=document.createElement('span');label.textContent=a.name+' '+Equipment.rarity[a.rarity]+(owned?' +'+s.owned[a.id]:' 未取得');e.appendChild(label);panel.appendChild(e);if(owned){button('穿戴',()=>act({type:'equip',role:r,id:a.id}),a.role!==null&&a.role!==r);button('強化 '+20*(a.rarity+1)*(s.owned[a.id]+1),()=>act({type:'upgrade',id:a.id}),s.owned[a.id]>=5)}else{text('首通第 '+(a.id>40?(a.id-40)*5:a.id)+' 關取得')}}}
+
+const campaignImages=new Map();
+function campaignBackground(){if(!campaignStage||role!=='SOLO'||typeof Image==='undefined')return false;const theme=campaignStage.theme;let im=campaignImages.get(theme);if(!im){im=new Image();campaignImages.set(theme,im);im.src='data:image/svg+xml,'+encodeURIComponent(ART[theme]);}if(!im.complete||!im.naturalWidth)return false;ctx.drawImage(im,0,0,CANVAS_W,CANVAS_H);return true}
+function renderCampaign(){const panel=document.getElementById('campaignMap');panel.innerHTML='';const save=readCampaign();const balance=document.createElement('p');balance.textContent='貨幣 '+save.coins;panel.appendChild(balance);const eq=document.createElement('button');eq.textContent='裝備與養成';eq.onclick=renderEquipment;panel.appendChild(eq);const sc=document.createElement('button');sc.textContent='存檔安全中心';sc.onclick=saveCenter;panel.appendChild(sc);for(let r=0;r<8;r++){const group=Campaign.stages.filter(s=>s.region===r),section=document.createElement('section'),h=document.createElement('h3');h.textContent=group[0].name.replace(/\s+\d+$/,'');section.appendChild(h);for(const s of group){const b=document.createElement('button');b.textContent=s.id+' '+(save.stars[s.id]?'★'.repeat(save.stars[s.id]):s.boss!==null?'Boss':'');b.disabled=!Campaign.unlocked(save,s.id);b.onclick=()=>selectCampaign(s.id);section.appendChild(b)}panel.appendChild(section)}}
 
 // 初始化預先渲染畫面
 resetWorld();
