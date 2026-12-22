@@ -412,6 +412,14 @@ body{justify-content:flex-start;min-height:100dvh;padding:env(safe-area-inset-to
 }
 @media(orientation:landscape) and (max-height:500px) and (max-width:1000px){.arcade-shell{display:grid;grid-template-columns: minmax(0,1fr) 144px;grid-template-rows:auto auto auto;align-items:start}.hud-bar{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}.canvas-frame{grid-column:1;width:min(100%,calc((100dvh - 120px)*16/9));justify-self:center}.touch-controls{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:6px}.mobile-nav{grid-column:1/-1}.skill-list span{font-size:9px}.overlay{padding:5px}.modal-card{max-width:680px}.game-title{font-size:18px}#campaignMap{max-height:45dvh}#campaignMap section{grid-template-columns:repeat(5,minmax(44px,1fr))}}
 
+
+/* A11.1 */
+.mobile-nav button{flex:1;min-width:44px;padding:4px}.mobile-nav{flex-wrap:wrap}.t-btn{overflow-wrap:anywhere;line-height:1.1}#campaignMap section button{min-width:44px;min-height:44px}#campaignMap textarea{box-sizing:border-box}
+@media(max-width:720px),(pointer:coarse) and (max-width:1000px){.modal-card{width:100%;max-width:680px}.overlay{overscroll-behavior:contain}#campaignMap{max-height:55dvh}.mobile-nav{padding-bottom:max(3px,env(safe-area-inset-bottom))}.touch-controls{flex-wrap:wrap}}
+@media(orientation:landscape) and (max-height:500px) and (max-width:1000px){.arcade-shell{grid-template-columns:minmax(0,1fr) 144px;gap:4px}.canvas-frame{width:min(100%,calc((100dvh - 148px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*16/9))}.touch-controls{flex-wrap:nowrap}.mobile-nav{padding:0}.hud-bar{padding:2px}.player-card{padding:2px}}
+
+/* A11.2 */
+@media(orientation:landscape) and (max-height:500px) and (max-width:1000px){.touch-controls{padding:0;align-items:center}.touch-actions,.touch-pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px}.t-btn,.t-btn.act{width:44px;height:44px;padding:0;font-size:12px;border-radius:9px}.mobile-nav{display:flex}.legend-desktop{display:none}}
 </style>
 </head>
 <body>
@@ -516,7 +524,7 @@ body{justify-content:flex-start;min-height:100dvh;padding:env(safe-area-inset-to
       <button type="button" class="t-btn act" data-key="atk" style="border-color:#e74c3c; color:#ff9f94;">攻</button><button type="button" class="t-btn act" data-key="s1">技1</button><button type="button" class="t-btn act" data-key="s2">技2</button><button type="button" class="t-btn act" data-key="s3">技3</button>
     </div>
   </div>
-<nav class="mobile-nav" aria-label="手機工具"><span>左移動 · 右戰技</span><button type="button" onclick="document.getElementById('muteBtn').click()">音效</button></nav>
+<nav class="mobile-nav" aria-label="手機導覽"><button onclick="mobileNavigate('home')">大廳</button><button onclick="mobileNavigate('map')">地圖</button><button onclick="mobileNavigate('gear')">裝備</button><button onclick="mobileNavigate('save')">存檔</button><button onclick="document.getElementById('muteBtn').click()">音效</button></nav>
 </div>
 
 <script>
@@ -726,7 +734,7 @@ if(p.z!==0||p.stateTimer>0)return false;
 const id=p.mode==='BOT_AI'?(inp&&inp.skillId||null):[1,2,3].filter(i=>inp['s'+i]).map(i=>`r${p.id}s${i}`)[0];if(!id)return false;
 const r=skillEngine.cast(p,id,world.enemies);if(!r)return false;
 if(id==='r1s2'){const limit=world.camX+CANVAS_W-32;let x=Math.max(world.camX+32,Math.min(limit,p.x+p.facing*60));for(const e of world.enemies)if(e.hp>0&&Math.abs(e.y-p.y)<28&&(e.x-p.x)*p.facing>0&&(e.x-x)*p.facing<24)x=p.facing>0?Math.max(p.x,Math.min(x,e.x-24)):Math.min(p.x,Math.max(x,e.x+24));p.x=x;}
-p.state='idle';p.stateTimer=0;skillJobs.set(p.id,{start:skillEngine.tick,events:r.events});for(const e of r.events)if(e.hit===1)skillDamage(p,e);emitSFX('slash');return true;}
+p.state='idle';p.stateTimer=0;skillJobs.set(p.id,{start:skillEngine.tick,events:r.events});for(const e of r.events)if(e.hit===1)skillDamage(p,e);emitSFX(['arthur_slash','arthur_shield','arthur_burst','lancelot_combo','lancelot_dash','lancelot_dance','percival_break','percival_spin','percival_earth','gawain_thrust','gawain_sweep','gawain_lance'][p.id*3+Number(id.slice(-1))-1]||'attack_1');return true;}
 function drawSkillFX(p){const v=p.skillView;if(!v||!v.fx)return;ctx.save();ctx.globalAlpha=v.fx/24;ctx.strokeStyle=['#f5c542','#7fc8f8','#ff9f94','#d0aaff'][p.id];ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.x-world.camX,p.y-p.z-35,40+(24-v.fx),p.facing===1?-1.2:1.9,p.facing===1?1.2:4.4);ctx.stroke();ctx.restore();}
 
 function resetWorld() {
@@ -1025,7 +1033,7 @@ function broadcast(msg) {
   });
 }
 
-function enterGameView() {
+function enterGameView() { const scene=campaignStage?["forest","castle","desert","snow","storm","shadow","royal","blackfort"][campaignStage.region]:"forest";window.KOTRAudio&&window.KOTRAudio.music(scene);
   clearInput(); resetClock();
   gameState = "PLAYING";
   lobbyOverlay.classList.add("hidden");
@@ -1033,7 +1041,7 @@ function enterGameView() {
   renderHUD();
 }
 
-function beginMatch() {
+function beginMatch() { const scene=campaignStage?["forest","castle","desert","snow","storm","shadow","royal","blackfort"][campaignStage.region]:"forest";window.KOTRAudio&&window.KOTRAudio.music(scene);
   if(role==="CLIENT"||(role==="HOST"&&!netReady))return;
   if(role==="HOST"){matchId++;netPaused=document.hidden;remoteInputs=Array.from({length:4},zeroKeys);}
   SFX.init();
@@ -1044,7 +1052,7 @@ function beginMatch() {
   }
 }
 
-function backToLobby() {
+function backToLobby() { window.KOTRAudio&&window.KOTRAudio.music("home");
   if(saveBusy)return;
   campaignAuthorized=false; campaignStage=null; campaignWaves=null; campaignDone=false;
   clearInput(); resetClock();
@@ -1058,7 +1066,7 @@ function backToLobby() {
   roomBadgeBtn.style.display = "none";
 }
 
-function showEndScreen(isWin) {
+function showEndScreen(isWin) { window.KOTRAudio&&window.KOTRAudio.music(isWin?"victory":"defeat");
   const pendingResult=settleCampaign(isWin);
   clearInput(); resetClock();
   gameState = isWin ? "VICTORY" : "GAMEOVER";
@@ -1381,11 +1389,12 @@ function addFX(x, y, z, text, color, life = 38) {
 }
 
 function emitSFX(s) {
-  SFX.play(s);
+  const map={slash:"attack_1",hit:"sword_hit",parry:"block",pickup:"pickup",levelup:"level_up",split:"axe_hit"};
+  if(window.KOTRAudio)window.KOTRAudio.sfx(map[s]||s);else SFX.play(s);
   if (role === "HOST") broadcast({ t: "sfx", s });
 }
 
-function spawnWave(wave) {
+function spawnWave(wave) { if(wave.enemies.some(g=>g.type==="boss"))window.KOTRAudio&&window.KOTRAudio.music("boss");
   wave.spawned = true;
   wave.enemies.forEach(group => {
     for (let i = 0; i < group.count; i++) {
@@ -2072,7 +2081,7 @@ function renderCanvas() {
 
 function renderHUD() {
   if (!world.players.length) return;
-  const local=world.players[mySlot];if(local){for(const [i,d] of SkillKit.defs.filter(d=>d.role===local.id).entries()){const b=document.querySelectorAll('.t-btn[data-key="s'+(i+1)+'"]')[0];if(b){const label=d.name;if(b.textContent!==label)b.textContent=label;}}}
+  const local=world.players[mySlot];if(local){for(const [i,d] of SkillKit.defs.filter(d=>d.role===local.id).entries()){const b=document.querySelectorAll('.t-btn[data-key="s'+(i+1)+'"]')[0];if(b){const cd=local.skillView?.cd[i]||0;const label=d.name+(cd?' '+Math.ceil(cd/60)+'秒':'');if(b.textContent!==label)b.textContent=label;}}}
   hudBar.innerHTML = world.players.map(p => {
     const pct = Math.max(0, Math.min(100, (p.hp / p.maxHp) * 100));
     const isAI = p.mode !== "PLAYER";
@@ -2107,6 +2116,8 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('keyup', e => { heldKeys.delete(e.code); syncInput(); });
 window.addEventListener('blur', clearInput);
+window.addEventListener('orientationchange',clearInput);
+window.addEventListener('resize',clearInput);
 window.addEventListener('pagehide', () => { clearInput(); stopLoop(); });
 window.addEventListener('pageshow', () => { resetClock(); startLoop(); });
 document.addEventListener('visibilitychange', () => { clearInput(); resetClock(); if(role==='HOST'){remoteInputs=Array.from({length:4},zeroKeys);pauseSync();} });
@@ -2283,15 +2294,20 @@ function createTransfer(S,V,C,L,crypto,key='KOTR_equipment_v1'){const enc=JSON.s
 let saveCache=null,saveBusy=false;
 function safety(){const R=Campaign.stages.map(s=>s.reward),V=createValidation(Equipment,R),C=createStorage(localStorage,V),L=navigator.locks;return {locked:createLocked(localStorage,V,Equipment,R,C,L),transfer:createTransfer(localStorage,V,C,L,globalThis.crypto)}}
 function equipmentStore(){return {read(){if(!saveCache)throw Error('save unavailable');return saveCache}}}
-async function refreshSave(){saveCache=await safety().locked.read();return saveCache}
+async function refreshSave(){const s=await safety().locked.read();if(!saveCache||s.rev>=saveCache.rev)saveCache=s;return saveCache}
+let mobilePage='map';
+async function mobileNavigate(page){if(saveBusy||gameState!=='LOBBY')return;if(page==='home'){backToLobby();document.getElementById('campaignMap').hidden=true;return}saveBusy=true;try{await refreshSave();document.getElementById('campaignMap').hidden=false;if(page==='gear')renderEquipment();else if(page==='save')saveCenter();else renderCampaign()}catch{saveCache=null;renderCampaign()}finally{saveBusy=false}}
+function watchSave(key,read,apply,win=window){let rev=-1,active=true;const on=async e=>{if(e.key!==key||e.newValue===null)return;try{const s=await read();if(active&&s&&Number.isSafeInteger(s.rev)&&s.rev>rev){rev=s.rev;apply(s)}}catch{}};win.addEventListener('storage',on);return()=>{active=false;win.removeEventListener('storage',on)}}
+const stopSaveWatch=watchSave('KOTR_equipment_v1',()=>safety().locked.read(),s=>{if(saveCache&&s.rev<=saveCache.rev)return;saveCache=s;if(!saveBusy&&gameState==='LOBBY'&&!document.getElementById('campaignMap').hidden){if(mobilePage==='gear')renderEquipment();else if(mobilePage==='map')renderCampaign()}});
+
 async function equipmentAction(op,rev){if(gameState!=='LOBBY'||saveBusy||op.type==='clear')return {ok:false,reason:'state'};saveBusy=true;try{const r=await safety().locked.transact(rev,op);await refreshSave();return r}catch(e){saveCache=null;return {ok:false,reason:String(e)}}finally{saveBusy=false}}
 async function openCampaign(){if(saveBusy||gameState!=='LOBBY')return;saveBusy=true;try{await refreshSave()}catch{saveCache=null}finally{saveBusy=false}if(gameState==='LOBBY')renderCampaign()}
-function saveCenter(){const p=document.getElementById('campaignMap');p.innerHTML='';const status=document.createElement('p');p.appendChild(status);status.textContent='存檔安全中心：'+(saveCache?'序號 '+saveCache.rev:'未就緒或損壞');const box=document.createElement('textarea');p.appendChild(box);function button(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=async()=>{if(saveBusy||gameState!=='LOBBY')return;saveBusy=true;try{await f();status.textContent='完成'}catch(e){status.textContent='拒絕：'+e.message}finally{saveBusy=false}};p.appendChild(b)}button('健康診斷',async()=>{await refreshSave();box.value='三層存檔已核對，序號 '+saveCache.rev});button('匯出存檔',async()=>{box.value=await safety().transfer.export()});button('匯入存檔',async()=>{if(!saveCache)throw Error('請先診斷');await safety().transfer.import(box.value,saveCache.rev);await refreshSave()});button('返回地圖',async()=>{await refreshSave();renderCampaign()})}
-function renderEquipment(message=''){const panel=document.getElementById('campaignMap');panel.innerHTML='';function text(t){const e=document.createElement('p');e.textContent=t;panel.appendChild(e)}function button(t,fn,disabled=false){const e=document.createElement('button');e.textContent=t;e.onclick=fn;e.disabled=disabled;panel.appendChild(e)}button('返回世界地圖',renderCampaign);let s;try{s=equipmentStore().read()}catch{text('存檔異常，禁止覆蓋');return}const act=async op=>{const r=await equipmentAction(op,s.rev);renderEquipment(r.ok?'完成':'操作失敗：'+r.reason)};text('貨幣 '+(s.earned-s.spent)+' '+message);Equipment.roles.forEach((n,r)=>button(n,()=>{equipmentRole=r;renderEquipment()}));const r=equipmentRole;text('永久等級 '+s.levels[r]);button('升級 '+30*s.levels[r],()=>act({type:'level',role:r}),s.levels[r]>=16);for(const slot of Equipment.slots){text(slot+'：'+(s.equipped[r][slot]||'未裝備'));if(s.equipped[r][slot])button('卸下',()=>act({type:'unequip',role:r,slot}))}for(const a of Equipment.items){const owned=Object.hasOwn(s.owned,a.id),e=document.createElement('div');e.innerHTML=Equipment.icon(a.id);const label=document.createElement('span');label.textContent=a.name+' '+Equipment.rarity[a.rarity]+(owned?' +'+s.owned[a.id]:' 未取得');e.appendChild(label);panel.appendChild(e);if(owned){button('穿戴',()=>act({type:'equip',role:r,id:a.id}),a.role!==null&&a.role!==r);button('強化 '+20*(a.rarity+1)*(s.owned[a.id]+1),()=>act({type:'upgrade',id:a.id}),s.owned[a.id]>=5)}else{text('首通第 '+(a.id>40?(a.id-40)*5:a.id)+' 關取得')}}}
+function saveCenter(){mobilePage='save';const p=document.getElementById('campaignMap');p.innerHTML='';const status=document.createElement('p');p.appendChild(status);status.textContent='存檔安全中心：'+(saveCache?'序號 '+saveCache.rev:'未就緒或損壞');const box=document.createElement('textarea');p.appendChild(box);function button(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=async()=>{if(saveBusy||gameState!=='LOBBY')return;saveBusy=true;try{await f();status.textContent='完成'}catch(e){status.textContent='拒絕：'+e.message}finally{saveBusy=false}};p.appendChild(b)}button('健康診斷',async()=>{await refreshSave();box.value='三層存檔已核對，序號 '+saveCache.rev});button('匯出存檔',async()=>{box.value=await safety().transfer.export()});button('匯入存檔',async()=>{if(!saveCache)throw Error('請先診斷');await safety().transfer.import(box.value,saveCache.rev);await refreshSave()});button('返回地圖',async()=>{await refreshSave();renderCampaign()})}
+function renderEquipment(message=''){mobilePage='gear';const panel=document.getElementById('campaignMap');panel.innerHTML='';function text(t){const e=document.createElement('p');e.textContent=t;panel.appendChild(e)}function button(t,fn,disabled=false){const e=document.createElement('button');e.textContent=t;e.onclick=fn;e.disabled=disabled;panel.appendChild(e)}button('返回世界地圖',renderCampaign);let s;try{s=equipmentStore().read()}catch{text('存檔異常，禁止覆蓋');return}const act=async op=>{const r=await equipmentAction(op,s.rev);renderEquipment(r.ok?'完成':'操作失敗：'+r.reason)};text('貨幣 '+(s.earned-s.spent)+' '+message);Equipment.roles.forEach((n,r)=>button(n,()=>{equipmentRole=r;renderEquipment()}));const r=equipmentRole;text('永久等級 '+s.levels[r]);button('升級 '+30*s.levels[r],()=>act({type:'level',role:r}),s.levels[r]>=16);for(const slot of Equipment.slots){text(slot+'：'+(s.equipped[r][slot]||'未裝備'));if(s.equipped[r][slot])button('卸下',()=>act({type:'unequip',role:r,slot}))}for(const a of Equipment.items){const owned=Object.hasOwn(s.owned,a.id),e=document.createElement('div');e.innerHTML=Equipment.icon(a.id);const label=document.createElement('span');label.textContent=a.name+' '+Equipment.rarity[a.rarity]+(owned?' +'+s.owned[a.id]:' 未取得');e.appendChild(label);panel.appendChild(e);if(owned){button('穿戴',()=>act({type:'equip',role:r,id:a.id}),a.role!==null&&a.role!==r);button('強化 '+20*(a.rarity+1)*(s.owned[a.id]+1),()=>act({type:'upgrade',id:a.id}),s.owned[a.id]>=5)}else{text('首通第 '+(a.id>40?(a.id-40)*5:a.id)+' 關取得')}}}
 
 const campaignImages=new Map();
 function campaignBackground(){if(!campaignStage||role!=='SOLO'||typeof Image==='undefined')return false;const theme=campaignStage.theme;let im=campaignImages.get(theme);if(!im){im=new Image();campaignImages.set(theme,im);im.src='data:image/svg+xml,'+encodeURIComponent(ART[theme]);}if(!im.complete||!im.naturalWidth)return false;ctx.drawImage(im,0,0,CANVAS_W,CANVAS_H);return true}
-function renderCampaign(){const panel=document.getElementById('campaignMap');panel.innerHTML='';const save=readCampaign();const balance=document.createElement('p');balance.textContent='貨幣 '+save.coins;panel.appendChild(balance);const eq=document.createElement('button');eq.textContent='裝備與養成';eq.onclick=renderEquipment;panel.appendChild(eq);const sc=document.createElement('button');sc.textContent='存檔安全中心';sc.onclick=saveCenter;panel.appendChild(sc);for(let r=0;r<8;r++){const group=Campaign.stages.filter(s=>s.region===r),section=document.createElement('section'),h=document.createElement('h3');h.textContent=group[0].name.replace(/\s+\d+$/,'');section.appendChild(h);for(const s of group){const b=document.createElement('button');b.textContent=s.id+' '+(save.stars[s.id]?'★'.repeat(save.stars[s.id]):s.boss!==null?'Boss':'');b.disabled=!Campaign.unlocked(save,s.id);b.onclick=()=>selectCampaign(s.id);section.appendChild(b)}panel.appendChild(section)}}
+function renderCampaign(){mobilePage='map';const panel=document.getElementById('campaignMap');panel.innerHTML='';const save=readCampaign();const balance=document.createElement('p');balance.textContent='貨幣 '+save.coins;panel.appendChild(balance);const eq=document.createElement('button');eq.textContent='裝備與養成';eq.onclick=renderEquipment;panel.appendChild(eq);const sc=document.createElement('button');sc.textContent='存檔安全中心';sc.onclick=saveCenter;panel.appendChild(sc);for(let r=0;r<8;r++){const group=Campaign.stages.filter(s=>s.region===r),section=document.createElement('section'),h=document.createElement('h3');h.textContent=group[0].name.replace(/\s+\d+$/,'');section.appendChild(h);for(const s of group){const b=document.createElement('button');b.textContent=s.id+' '+(save.stars[s.id]?'★'.repeat(save.stars[s.id]):s.boss!==null?'Boss':'');b.disabled=!!save.blocked||!Campaign.unlocked(save,s.id);b.onclick=()=>selectCampaign(s.id);section.appendChild(b)}panel.appendChild(section)}}
 
 // 初始化預先渲染畫面
 resetWorld();
@@ -2299,5 +2315,5 @@ renderHUD();
 renderCanvas();
 startLoop();
 </script>
-</body>
+<button id="kotr-audio-open" type="button" style="min-width:44px;min-height:44px" onclick="window.KOTRAudio&&window.KOTRAudio.open()">音訊設定</button><style>#kotr-audio-panel{max-width:92vw;color:#f4e8cf;background:#211d19;padding:12px}#kotr-audio-panel label{display:block;min-height:44px}#kotr-audio-panel input,#kotr-audio-panel button{min-height:44px;min-width:44px}</style><script>(async()=>{const b=Uint8Array.from(atob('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'),c=>c.charCodeAt(0)),s=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text(),e=document.createElement('script');e.textContent=s;document.body.append(e)})().catch(e=>console.error('KOTR audio init',e));</script></body>
 </html>
